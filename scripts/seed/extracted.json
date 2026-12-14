@@ -1,0 +1,129 @@
+{
+  "players": [
+    {
+      "nick": "kR1z",
+      "name": "Krzysztof Nowak",
+      "group": "main",
+      "role": "IGL",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrDdi3MYqLHnsnP9uw4cedsTwJ6-ILWAgpxlx5yWnBmb0QtkMu2Ncy9O6KH3MZocRU53s16Mh8YNPs5_JJPA4pGra8sFHe7NAkmiMJyFgOdKtuOjhJmI5oyOojJYILM9FCoU2DcI2fdrsbBqycOmukvj2pyvS8ntCRzm4gvy9KE8o5_IEHCCV159RnaxQQm0dbvyl8Idx5AgQ00lsoggL8ZsFOUIW8d0SqKrlL4qRWHtpqQfnJF8SQ",
+      "rating": "1.09",
+      "adr": "74.2",
+      "hs": "54%",
+      "maps": "Mirage, Nuke",
+      "gear": "Logitech G Pro X Superlight 2 · 400 DPI · Sens 1.85"
+    },
+    {
+      "nick": "vortex",
+      "name": "Michał Kowalski",
+      "group": "main",
+      "role": "AWP",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCzsoC0CH7dBuCQam1DHF0Stzgm_O87kmL4ssV2x4xvbh4FUwIzk6pdISj3KRhat0WLTSOFPPP993HO6LRa2PdFNgVfTnTp9VW86pJ-EjsUSPAsDCcpvckjshjUBXdg014hZPYM8BN5YzxxYJYqIL9QfpNYndSn9NcvBh1pDGj3v93IhqhXNdzJbWmKOr9nuOx92M_uANWLb31NpPAE429Vm4GtvghfcpxsOWrNIR_vxOjFw50PWloqRQ",
+      "rating": "1.24",
+      "adr": "86.8",
+      "hs": "39%",
+      "maps": "Mirage, Ancient",
+      "gear": "ZOWIE EC2-CW · 800 DPI · Sens 1.05 · Zoom 1.0"
+    },
+    {
+      "nick": "m4t1",
+      "name": "Mateusz Zieliński",
+      "group": "main",
+      "role": "ENTRY",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrAcKKXBVvKY7-z8EXRgNAOn8OmC8OW2E61kb6XnC1CYJFY4eBKPm4rmyZw3kayJfscAxxpvI4DjJJU1j09qqqY4UBUHEJRz_kzDszDeBbuEdYpwDUBITYL82ereud6mvz7IFhA6EhfX_tZ_XozpqlMNFE6z2G7Mj9favweDMxRqYVAEnejIlt05PUuv3SB6Wz7L-UheGHbGVNc4bHzMBKDwW0kna8jtz19MjlVVqdKWrv0Jki3beg",
+      "rating": "1.17",
+      "adr": "84.1",
+      "hs": "61%",
+      "maps": "Inferno, Anubis",
+      "gear": "Razer Viper V3 Pro · 400 DPI · Sens 2.10"
+    },
+    {
+      "nick": "sNiper",
+      "name": "Jakub Wiśniewski",
+      "group": "main",
+      "role": "RIFLER",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCad39KybGCexJU7lsSZGDTnMEUeI_MkWdt5IS_TqUL--G0xV4zsLnY5br8pQJ8k0TM8Z_WU-lpux4RF2KS0vIM1VwrQUPjmX3hLJhF61GfC716y2pqPkNFRM8IYswAewAbw1R7fJVNkpOqV2M1qFPAsQ56EOiHW34c0U0KKQ0IB7UU-7TcIKI3on3YhMubdQ5_3Ar92oCzAWODp-yVxBciAhKvDz7clAbPQ0BWG1COB6vM8paEURdK",
+      "rating": "1.15",
+      "adr": "79.5",
+      "hs": "58%",
+      "maps": "Ancient, Dust2",
+      "gear": "VAXEE XE Wireless · 400 DPI · Sens 1.90"
+    },
+    {
+      "nick": "neko",
+      "name": "Oskar Kamiński",
+      "group": "main",
+      "role": "LURKER",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCe4ly6WZamARSlPsd3VNzWGuq2ucAAGjMGzidaFl7xz1ngn1B06pgUqfcgciMAjRWT5AtFTO4gWzQZu8hO1h2Q1E9Kmh1br0A9GMNLGxu3vsqsHurKd0PvAhyYD26IxiJbhc9bOW95ylJKVK8VSPscxdkjmUi0fTSnxCH2NYIInI6VLjHYdRXw1q9kNGzS3xiO1IyoLozeFoP3e1IqdADdkqnDZqpTzQjhDZadHYC0OAqPRL5ZhA",
+      "rating": "1.12",
+      "adr": "76.9",
+      "hs": "56%",
+      "maps": "Nuke, Inferno",
+      "gear": "Logitech G Pro X Superlight 2 · 800 DPI · Sens 0.95"
+    },
+    {
+      "nick": "z3ro",
+      "name": "Bartosz Lis",
+      "group": "academy",
+      "role": "IGL",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCTYbqGcnPs-4eYe_9zenWdExgkROBG026EOx5hghxPRg5eb9_QCcUSrSwkTv5-jvCNQIoJkmEI1RfnkRvmycNEuoobAv1Ob6MgjkIOO7maHlh33kEij3yvr3DR2FYG2yUloKVr1HZmJJ-ZI15T9YdluyxaZdyXggepmL1lKWWc_lFfk68UUhYhNdLKa7LxL7nXqm4zbrJ8aaVtFHaEk05O7GevDEZqJ_4b2ePHTaUJTM9qlJ3W",
+      "rating": "1.08",
+      "adr": "73.4",
+      "hs": "52%",
+      "maps": "Mirage, Ancient",
+      "gear": "Logitech G Pro X Superlight · 400 DPI · Sens 1.80"
+    },
+    {
+      "nick": "f1ash",
+      "name": "Szymon Mazur",
+      "group": "academy",
+      "role": "AWP",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrDAboM6Gxs6OzMRFCKVJ7v3v5EAR6W7nVfMRncDevnHxyI4jiEqkKUl3UylrV49pXmzs1n7OFIwVydsyeNCoH0RAMc_cPAyE_UoXHnipVPz56lm-b84ixPG3Suz7wITPAYhUT_u3n0iwfowaC-Ma-DkEJXMU2QMIbJJpq1psWuGHorGWN5JDU6d3U5v5Xqw13b11eZDesLIuoLPq38v0GMA7P6fafB7c12rs_5116ppF4pgKUZHePI",
+      "rating": "1.21",
+      "adr": "85.2",
+      "hs": "41%",
+      "maps": "Dust2, Mirage",
+      "gear": "ZOWIE EC2-CW · 800 DPI · Sens 1.00 · Zoom 1.0"
+    },
+    {
+      "nick": "k0bra",
+      "name": "Dawid Kaczmarek",
+      "group": "academy",
+      "role": "ENTRY",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCyH2fd_awWX9Jie2bRQ6yjwJa7AFSYRdgsa_rF_t4A6_juj1kFu3YiBgEyI2kSL-PfkEKlKUpnQ525THErK8c_r-KJgt2SbhNyNL1zVEpCMkUTOE6idCnvv2ZTAibfdJJht9Ln1Kx-FJ9RqfJb-umYLsBs4uqb1bM1yFoALNRdAeKoNmkRd-4d1kA-YvBHewyWp4gLpIoohPB7AtL5ZsIevK5C6Taq6zNFagu0pPhCoy9ZVFLEmDM",
+      "rating": "1.15",
+      "adr": "82.6",
+      "hs": "60%",
+      "maps": "Inferno, Anubis",
+      "gear": "Razer DeathAdder V3 Pro · 400 DPI · Sens 2.05"
+    },
+    {
+      "nick": "ryu",
+      "name": "Igor Pawlak",
+      "group": "academy",
+      "role": "RIFLER",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrA8_K7OKr-g-eujy78jkjbODnfGRPeH5GbZrYV6h0WmZkW2XxJ5kEeZ3MKlJyC5tbERGNxJnlKAiBTLMAELp4K0ZLkMWDgIymwbF1qip6vE9tfKgB9izHbkL-fXUrSSbR_R8stufgYIihFugCxR1q3T1yWnk3Y1_VVCCxKDm6oWtYKP0ILNad-WMVU_L8o1-lBJ1rMdw8bIIIJJLryvfZuLDcLYel0ZdljO6K2fC5vQYxF6nY5D",
+      "rating": "1.12",
+      "adr": "77.8",
+      "hs": "57%",
+      "maps": "Nuke, Ancient",
+      "gear": "VAXEE NP-01S · 400 DPI · Sens 1.95"
+    },
+    {
+      "nick": "m1lo",
+      "name": "Filip Grabowski",
+      "group": "academy",
+      "role": "LURKER",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrDcF6SsU6dWZgPt00xsUsy_-R3LR_V5Ln2DhjSfin9WNb519_uOADG5xh9fBwHZ80iolycf3Hg-YQPpetPO93zl8LolZrZ4ahqsl8sWx_W2Q0bVOezRMbMMGFL52Et2DkWzZexq8pGi8Ns_AwTMbRRklslpHGtLSRUSdhOx_OinsqoCKorwr8dMTxJym0RZlQ89x8_SgJ9ZP93TarFNYckyD5Crsh0KBlPoGtL5xOvCPuZBTSA-Sw",
+      "rating": "1.10",
+      "adr": "75.1",
+      "hs": "55%",
+      "maps": "Mirage, Nuke",
+      "gear": "Endgame Gear OP1we · 800 DPI · Sens 0.92"
+    }
+  ],
+  "streamerImages": {
+    "Kuba xKuba": "https://lh3.googleusercontent.com/aida/ALJJyrCZRzISLAa8pdVosRnHVsNVvsPKEeTm7r9qm0v93w37JnVIYU24KEjXfMBYbWa3wEkjPgK6c7bm5zXrobH3NMlYyVg-8yMkxW2mMOjrutderFd7AmM4kWW1YIqfertl2fND58gyd-9H0Vg8MeiDgIn0Mm0wSQvJOJCtNkQWC35VzXx_ozg-T5iAkyqKHd6mZzRwn_ahs9wUZcZXPJSD9XlAHJciI_nheOy5DiMKcTygvowOB0tnOYR3",
+    "Maja majuu": "https://lh3.googleusercontent.com/aida/ALJJyrAP16zQMsNY8Wy2kJonWaSU4HdiFAEAWum8yyBnTkP8Cf3V_qxq0oA43o5lWN_XZdipg8g-X92gG3dDTEOcK1mRvh5gh5CuF1zOMIjm-7jLCOFMQ1qiK80iS0cArdCGcguM6ZWZSuyuIf2JapTLOBVtoGLmfb-_dmuIhTXb6tu64G16uuGw6AOKrq74uBT-aSAgAETK0h9_54bC7orEpTzdsGH6M19015oFh59NOZQB2YHTw7CLAas",
+    "Dawid dawi": "https://lh3.googleusercontent.com/aida/ALJJyrDXCoifv3iuUyZ2mAEM5hQkYBISiaVmTJK6k3xpZwoMGjXiuuFrmisPF2fvNPyE9DZZ9cw5Dk_YGzPoiUR9IYPnNuG8Sj8YqquqaANGGXJB8x5fJQS02yrczxhD-66EhvDamwSx8rIlmriGXZFCyvN3qymjLi3hYMYQ24yGGIpqEAWEOYqceU3KBjn7l9uvxjcDoX2yqGtww6SxWuPJsKFbR-gT9By9R0Nqqq2HuNK7mw6rg1txSw"
+  }
+}
