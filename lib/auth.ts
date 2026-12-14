@@ -1,10 +1,10 @@
 import { createHmac, timingSafeEqual } from 'crypto';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { db } from './db';
 import { hashPassword, verifyPassword } from './password';
+import { readJson, writeJson, type Role, type StoredUser } from './store';
 
-export type Role = 'owner' | 'graphics';
+export type { Role };
 export interface Session {
   username: string;
   role: Role;
@@ -86,37 +86,52 @@ export function isValidUsername(value: string): boolean {
   return /^[a-z0-9_-]{2,32}$/.test(value);
 }
 
+async function readUsers(): Promise<StoredUser[]> {
+  return readJson<StoredUser[]>('users', []);
+}
+
+async function writeUsers(users: StoredUser[]): Promise<void> {
+  await writeJson('users', users);
+}
+
 export async function checkLogin(username: string, password: string): Promise<Session | null> {
-  const sql = db();
-  const rows = await sql`SELECT username, password_hash, role FROM users WHERE username = ${username}`;
-  const user = rows[0];
-  if (!user || !verifyPassword(password, String(user.password_hash))) return null;
-  return { username: String(user.username), role: user.role as Role };
+  const user = (await readUsers()).find((item) => item.username === username);
+  if (!user || !verifyPassword(password, user.password_hash)) return null;
+  return { username: user.username, role: user.role };
 }
 
 export async function listUsers(): Promise<UserRow[]> {
-  const sql = db();
-  const rows = await sql`SELECT username, role, to_char(created_at, 'YYYY-MM-DD') AS created FROM users ORDER BY username`;
-  return rows.map((row) => ({ username: String(row.username), role: row.role as Role, created: String(row.created) }));
+  const users = await readUsers();
+  return users
+    .map((user) => ({ username: user.username, role: user.role, created: user.created }))
+    .sort((a, b) => a.username.localeCompare(b.username));
 }
 
 export async function userExists(username: string): Promise<boolean> {
-  const sql = db();
-  const rows = await sql`SELECT 1 FROM users WHERE username = ${username}`;
-  return rows.length > 0;
+  return (await readUsers()).some((user) => user.username === username);
 }
 
 export async function createUser(username: string, password: string, role: Role) {
-  const sql = db();
-  await sql`INSERT INTO users (username, password_hash, role) VALUES (${username}, ${hashPassword(password)}, ${role})`;
+  const users = await readUsers();
+  if (users.some((user) => user.username === username)) throw new Error('Taka nazwa już istnieje');
+  users.push({
+    username,
+    password_hash: hashPassword(password),
+    role,
+    created: new Date().toISOString().slice(0, 10),
+  });
+  await writeUsers(users);
 }
 
 export async function deleteUser(username: string) {
-  const sql = db();
-  await sql`DELETE FROM users WHERE username = ${username}`;
+  const users = await readUsers();
+  await writeUsers(users.filter((user) => user.username !== username));
 }
 
 export async function setPassword(username: string, password: string) {
-  const sql = db();
-  await sql`UPDATE users SET password_hash = ${hashPassword(password)} WHERE username = ${username}`;
+  const users = await readUsers();
+  const user = users.find((item) => item.username === username);
+  if (!user) throw new Error('Nie ma takiego konta');
+  user.password_hash = hashPassword(password);
+  await writeUsers(users);
 }

@@ -1,13 +1,13 @@
 # Exomaly — strona drużyny CS2 z panelem admina
 
-Next.js (App Router) + Tailwind, dane w Postgresie, hosting na Vercelu.
+Next.js (App Router) + Tailwind, dane w pliku JSON w Vercel Blob, hosting na Vercelu.
 
 ## Uruchomienie lokalnie
 
 ```bash
 npm install
-cp .env.example .env.local   # uzupełnij POSTGRES_URL, SESSION_SECRET, OWNER_PASSWORD
-npm run db:init              # tworzy tabele, dane startowe i konto „sajkowy”
+cp .env.example .env.local   # uzupełnij BLOB_READ_WRITE_TOKEN, SESSION_SECRET, OWNER_PASSWORD
+npm run db:init              # zapisuje dane startowe i konto „sajkowy” w Blob
 npm run dev
 ```
 
@@ -16,10 +16,9 @@ Strona: http://localhost:3000 · Panel: http://localhost:3000/admin
 ## Wdrożenie na Vercel
 
 1. Importuj repozytorium w Vercelu.
-2. Dodaj bazę: **Storage → Create → Neon Postgres** (zmienna `POSTGRES_URL` ustawi się sama).
+2. Dodaj magazyn: **Storage → Create → Blob** (zmienna `BLOB_READ_WRITE_TOKEN` ustawi się sama). Tu leżą treść strony, konta i zdjęcia.
 3. W **Settings → Environment Variables** ustaw `SESSION_SECRET` (min. 16 znaków) i `OWNER_PASSWORD` (min. 8 znaków).
-4. Opcjonalnie: **Storage → Blob**, żeby wgrywać zdjęcia z panelu (ustawi `BLOB_READ_WRITE_TOKEN`).
-5. Uruchom `npm run db:init` lokalnie z tymi samymi zmiennymi, albo podaj `POSTGRES_URL` w `.env.local` i uruchom ponownie.
+4. Uruchom `npm run db:init` lokalnie z tymi samymi zmiennymi (np. po `npx vercel env pull .env.local`).
 
 ## Role w panelu
 
