@@ -1,0 +1,1248 @@
+<!DOCTYPE html><html lang="pl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXOMALY — Kreskówkowa Strona Główna CS2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#FFFFFF',
+            'on-primary': '#000000',
+            'primary-container': '#27272A',
+            'on-primary-container': '#FFFFFF',
+            'secondary': '#E4E4E7',
+            'on-secondary': '#000000',
+            'tertiary': '#D4D4D8',
+            'on-tertiary': '#000000',
+            'surface': '#000000',
+            'surface-container-lowest': '#09090B',
+            'surface-container-low': '#18181B',
+            'surface-container': '#111111',
+            'surface-container-high': '#27272A',
+            'on-surface': '#FFFFFF',
+            'on-surface-variant': '#D4D4D8',
+            'outline': '#FFFFFF',
+            'outline-variant': '#52525B',
+            'success': '#FFFFFF',
+            'on-success': '#000000',
+            'error': '#27272A',
+            'on-error': '#FFFFFF',
+          },
+          boxShadow: {
+            'comic-sm': '2px 2px 0px 0px #FFFFFF',
+            'comic': '4px 4px 0px 0px #FFFFFF',
+            'comic-lg': '6px 6px 0px 0px #FFFFFF',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'hero': ['"Syne"', 'sans-serif'],
+            'display': ['"Fredoka"', 'sans-serif'],
+            'headline': ['"Fredoka"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-poster': ['116px', { lineHeight: '112px', letterSpacing: '-4px', fontWeight: '800' }],
+            'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Syne:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .comic-paper {
+      background-color: #000000;
+    }
+    .comic-rays {
+      background-image: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0.11) 0deg 4deg, transparent 4deg 12deg);
+      animation: comicRaysSpin 50s linear infinite;
+      will-change: transform;
+    }
+    .comic-title-shadow {
+      text-shadow: 5px 5px 0px #3F3F46;
+    }
+    .comic-float {
+      animation: comicFloat 4.5s ease-in-out infinite;
+    }
+    .comic-wiggle {
+      animation: comicWiggle 3.2s ease-in-out infinite;
+    }
+    .comic-pop {
+      animation: comicPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes comicRaysSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes comicFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes comicWiggle {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+    @keyframes comicPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0px) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .comic-rays, .comic-float, .comic-wiggle, .comic-pop {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface comic-paper text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Rotating Comic Action Rays Backdrop -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div class="comic-rays absolute left-1/2 top-[48%] w-[240vmax] h-[240vmax]"></div>
+    </div>
+
+    <!-- Floating Comic Top Navigation Bar -->
+    <header class="sticky top-0 z-30 pt-gutter-md px-page-margin">
+      <div class="max-w-7xl mx-auto rounded bg-surface-container border-2 border-outline shadow-comic px-gutter-md h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" data-page-tab="start" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline rounded-sm shrink-0">
+            <div class="w-8 h-8 rounded-sm bg-outline border-2 border-outline shadow-comic-sm overflow-hidden flex items-center justify-center shrink-0">
+              <img src="data:image/png;base64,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" alt="Logo Exomaly" class="w-full h-full object-contain">
+            </div>
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tracking-wide uppercase">EXOMALY</span>
+          </button>
+
+          <nav aria-label="Nawigacja główna" class="hidden md:flex items-center gap-0.5">
+            <button type="button" data-page-tab="start" aria-current="page" class="px-2.5 py-1.5 rounded-full bg-primary border-2 border-outline shadow-comic-sm font-label text-label-md text-on-primary whitespace-nowrap transition-transform duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Start</span>
+            </button>
+
+            <div class="relative group">
+              <button type="button" data-page-tab="sklad" data-roster-subtab="main" class="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-full border-2 border-transparent hover:bg-surface-container-low hover:border-outline font-label text-label-md text-on-surface whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Drużyny</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="hidden group-hover:flex group-focus-within:flex absolute left-0 top-full pt-gutter-sm z-40">
+                <div class="rounded bg-surface-container border-2 border-outline shadow-comic p-1.5 flex items-center gap-1.5 whitespace-nowrap">
+                  <button type="button" data-page-tab="sklad" data-roster-subtab="main" class="px-gutter-md py-1.5 rounded-sm bg-primary border-2 border-outline font-label text-label-md text-on-primary hover:bg-secondary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-md">Główny skład</span>
+                  </button>
+                  <button type="button" data-page-tab="sklad" data-roster-subtab="academy" class="px-gutter-md py-1.5 rounded-sm border-2 border-transparent hover:bg-secondary hover:border-outline font-label text-label-md text-on-surface transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-md">Akademia</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative group">
+              <button type="button" data-page-tab="mecze" class="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-full border-2 border-transparent hover:bg-surface-container-low hover:border-outline font-label text-label-md text-on-surface whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Rozgrywki</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="hidden group-hover:flex group-focus-within:flex absolute left-0 top-full pt-gutter-sm z-40">
+                <div class="rounded bg-surface-container border-2 border-outline shadow-comic p-1.5 flex items-center gap-1.5 whitespace-nowrap">
+                  <button type="button" data-page-tab="mecze" data-league-filter="starter" class="px-gutter-md py-1.5 rounded-sm bg-primary border-2 border-outline font-label text-label-md text-on-primary hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-md">StarterLeague</span>
+                  </button>
+                  <button type="button" data-page-tab="mecze" data-league-filter="arrmy" class="px-gutter-md py-1.5 rounded-sm border-2 border-transparent hover:bg-secondary hover:text-on-secondary hover:border-outline font-label text-label-md text-on-surface transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-md">ArrMy</span>
+                  </button>
+                  <button type="button" data-page-tab="mecze" data-league-filter="turnieje" class="px-gutter-md py-1.5 rounded-sm border-2 border-transparent hover:bg-secondary hover:text-on-secondary hover:border-outline font-label text-label-md text-on-surface transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-md">Turnieje</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative group">
+              <button type="button" data-page-tab="o-nas" class="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-full border-2 border-transparent hover:bg-surface-container-low hover:border-outline font-label text-label-md text-on-surface whitespace-nowrap transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">O nas</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="hidden group-hover:flex group-focus-within:flex absolute left-0 top-full pt-gutter-sm z-40">
+                <div class="rounded bg-surface-container border-2 border-outline shadow-comic p-1.5 flex items-center gap-1.5 whitespace-nowrap">
+                  <button type="button" data-page-tab="sklad" data-roster-subtab="academy" class="px-gutter-md py-1.5 rounded-sm border-2 border-transparent hover:bg-secondary hover:text-on-secondary hover:border-outline font-label text-label-md text-on-surface transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-md">Akademia</span>
+                  </button>
+                  <button type="button" data-page-tab="sklad" data-roster-subtab="main" class="px-gutter-md py-1.5 rounded-sm bg-primary border-2 border-outline font-label text-label-md text-on-primary hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-md">Główny skład</span>
+                  </button>
+                  <button type="button" data-page-tab="o-nas" class="px-gutter-md py-1.5 rounded-sm border-2 border-transparent hover:bg-secondary hover:text-on-secondary hover:border-outline font-label text-label-md text-on-surface transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-md">Drużyna</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button type="button" data-page-tab="partnerzy" class="px-2.5 py-1.5 rounded-full border-2 border-transparent hover:bg-surface-container-low hover:border-outline font-label text-label-md text-on-surface whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Partnerzy</span>
+            </button>
+            <button type="button" data-page-tab="zarzad" class="px-2.5 py-1.5 rounded-full border-2 border-transparent hover:bg-surface-container-low hover:border-outline font-label text-label-md text-on-surface whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Zarząd</span>
+            </button>
+            <button type="button" data-page-tab="aktualnosci" class="px-2.5 py-1.5 rounded-full border-2 border-transparent hover:bg-surface-container-low hover:border-outline font-label text-label-md text-on-surface whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Aktualności</span>
+            </button>
+            <button type="button" data-page-tab="streamerzy" class="px-2.5 py-1.5 rounded-full border-2 border-transparent hover:bg-surface-container-low hover:border-outline font-label text-label-md text-on-surface whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Nasi streamerzy</span>
+            </button>
+            <button type="button" data-page-tab="polityka" class="px-2.5 py-1.5 rounded-full border-2 border-transparent hover:bg-surface-container-low hover:border-outline font-label text-label-md text-on-surface whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Polityka prywatności</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" data-page-tab="mecze" aria-label="Transmisja i mecze" class="w-9 h-9 rounded-full bg-surface-container-low border-2 border-outline shadow-comic-sm flex items-center justify-center hover:bg-secondary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">live_tv</span>
+          </button>
+          <button type="button" data-page-tab="o-nas" aria-label="Informacje o nas" class="w-9 h-9 rounded-full bg-surface-container-low border-2 border-outline shadow-comic-sm flex items-center justify-center hover:bg-tertiary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">forum</span>
+          </button>
+          <a href="mailto:kontakt@exomaly.gg" aria-label="Kontakt" class="w-9 h-9 rounded-full bg-primary border-2 border-outline shadow-comic-sm flex items-center justify-center hover:bg-secondary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-on-primary" aria-hidden="true">mail</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col justify-center">
+
+      <!-- Tab 1: Start (Cartoon Hero + Description + Last Match Box) -->
+      <section data-page-panel="start" class="w-full max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-col items-center justify-center relative z-10">
+        <div class="w-full flex flex-col items-center justify-center text-center gap-gutter-md">
+          
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-hero text-display-lg-mobile md:text-display-poster text-on-surface uppercase comic-title-shadow comic-float select-none">
+            EXOMALY
+          </h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Polska organizacja Counter-Strike 2. Precyzja na serwerze, pięciu zawodników głównego składu oraz akademia budująca kolejną generację talentów.
+          </p>
+
+          <!-- Last Played Match Comic Card Box -->
+          <div class="relative w-full max-w-lg mt-gutter-sm">
+            <span data-design-text-token="mono-sm" class="comic-wiggle absolute -top-3 left-6 z-10 inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-secondary text-on-secondary border-2 border-outline shadow-comic-sm font-mono text-mono-sm uppercase tracking-wider">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+              <span>OSTATNI MECZ</span>
+            </span>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-surface-container border-[3px] border-outline shadow-comic-lg px-gutter-lg py-gutter-lg pt-gutter-xl flex items-center justify-between gap-gutter-md transition-transform duration-150 hover:-translate-y-0.5">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-outline border-2 border-outline shadow-comic-sm overflow-hidden flex items-center justify-center shrink-0 -rotate-3">
+                  <img src="data:image/png;base64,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" alt="Exomaly" class="w-full h-full object-contain">
+                </div>
+                <span data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">Exomaly</span>
+              </div>
+
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface bg-surface-container-high px-gutter-lg py-1.5 rounded border-[3px] border-outline shadow-comic rotate-2 tabular-nums">2 : 0</span>
+
+              <span data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface-variant">Permitta</span>
+            </article>
+          </div>
+
+          <button type="button" data-page-tab="mecze" data-design-text-token="label-lg" class="mt-gutter-xs inline-flex items-center gap-gutter-sm px-gutter-xl py-3 rounded-full bg-primary border-2 border-outline shadow-comic font-label text-label-lg text-on-primary hover:bg-secondary hover:-translate-y-0.5 active:translate-y-0.5 transition-all duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg animate-pulse" aria-hidden="true">live_tv</span>
+            <span>Oglądaj trwajacy mecz</span>
+          </button>
+
+          <!-- Social Media Comic Section -->
+          <div aria-label="Social media Exomaly" class="mt-gutter-sm flex flex-col items-center gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-widest">SOCIAL MEDIA</span>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-surface-container border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                <span>X / Twitter</span>
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-surface-container border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+                <span>Instagram</span>
+              </a>
+              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-surface-container border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.81a8.28 8.28 0 0 0 4.76 1.5V6.86a4.84 4.84 0 0 1-1-.17z"></path></svg>
+                <span>TikTok</span>
+              </a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-surface-container border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"></path></svg>
+                <span>YouTube</span>
+              </a>
+              <a href="https://discord.com" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-surface-container border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.7 1.4a18.2 18.2 0 0 0-5.4 0L8.6 3A19.8 19.8 0 0 0 3.7 4.4C.6 9-.2 13.5.2 18a19.9 19.9 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-.9l.5-.4a14 14 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9L17.8 21a19.9 19.9 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.6zM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"></path></svg>
+                <span>Discord</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Drużyny (Główny skład & Akademia) -->
+      <section id="sklad" data-page-panel="sklad" hidden class="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <h2 id="roster-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Główny skład CS2</h2>
+              <div class="inline-flex items-center p-1 rounded-full bg-surface-container border-2 border-outline shadow-comic-sm gap-1">
+                <button type="button" data-roster-subtab="main" class="px-gutter-md py-1.5 rounded-full bg-primary border-2 border-outline font-label text-label-md text-on-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">Główny skład</span>
+                </button>
+                <button type="button" data-roster-subtab="academy" class="px-gutter-md py-1.5 rounded-full border-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">Akademia</span>
+                </button>
+              </div>
+            </div>
+            <span id="roster-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-secondary px-3 py-1 rounded-full border-2 border-outline shadow-comic-sm tabular-nums">SEZON 2026 · RANKING HLTV #28</span>
+          </div>
+
+          <div data-roster-panel="main" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+            <!-- Player 1: kR1z -->
+            <article data-player-card="kriz" role="button" tabindex="0" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform duration-150">
+              <div class="aspect-[3/4] bg-primary border-b-2 border-outline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdi3MYqLHnsnP9uw4cedsTwJ6-ILWAgpxlx5yWnBmb0QtkMu2Ncy9O6KH3MZocRU53s16Mh8YNPs5_JJPA4pGra8sFHe7NAkmiMJyFgOdKtuOjhJmI5oyOojJYILM9FCoU2DcI2fdrsbBqycOmukvj2pyvS8ntCRzm4gvy9KE8o5_IEHCCV159RnaxQQm0dbvyl8Idx5AgQ00lsoggL8ZsFOUIW8d0SqKrlL4qRWHtpqQfnJF8SQ" alt="kR1z — IGL Exomaly CS2" class="w-full h-full object-cover object-top grayscale contrast-125">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">kR1z</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Krzysztof Nowak</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary px-2 py-0.5 rounded-sm bg-primary border-2 border-outline">IGL</span>
+                </div>
+                <div class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">RATING 1.09</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">74.2 ADR</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Player 2: vortex -->
+            <article data-player-card="vortex" role="button" tabindex="0" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform duration-150">
+              <div class="aspect-[3/4] bg-secondary border-b-2 border-outline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzsoC0CH7dBuCQam1DHF0Stzgm_O87kmL4ssV2x4xvbh4FUwIzk6pdISj3KRhat0WLTSOFPPP993HO6LRa2PdFNgVfTnTp9VW86pJ-EjsUSPAsDCcpvckjshjUBXdg014hZPYM8BN5YzxxYJYqIL9QfpNYndSn9NcvBh1pDGj3v93IhqhXNdzJbWmKOr9nuOx92M_uANWLb31NpPAE429Vm4GtvghfcpxsOWrNIR_vxOjFw50PWloqRQ" alt="vortex — AWPer Exomaly CS2" class="w-full h-full object-cover object-top grayscale contrast-125">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">vortex</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Michał Kowalski</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary px-2 py-0.5 rounded-sm bg-secondary border-2 border-outline">AWP</span>
+                </div>
+                <div class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">RATING 1.24</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">86.8 ADR</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Player 3: m4t1 -->
+            <article data-player-card="mati" role="button" tabindex="0" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform duration-150">
+              <div class="aspect-[3/4] bg-tertiary border-b-2 border-outline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcKKXBVvKY7-z8EXRgNAOn8OmC8OW2E61kb6XnC1CYJFY4eBKPm4rmyZw3kayJfscAxxpvI4DjJJU1j09qqqY4UBUHEJRz_kzDszDeBbuEdYpwDUBITYL82ereud6mvz7IFhA6EhfX_tZ_XozpqlMNFE6z2G7Mj9favweDMxRqYVAEnejIlt05PUuv3SB6Wz7L-UheGHbGVNc4bHzMBKDwW0kna8jtz19MjlVVqdKWrv0Jki3beg" alt="m4t1 — Entry Fragger Exomaly CS2" class="w-full h-full object-cover object-top grayscale contrast-125">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">m4t1</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Mateusz Zieliński</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-tertiary px-2 py-0.5 rounded-sm bg-tertiary border-2 border-outline">ENTRY</span>
+                </div>
+                <div class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">RATING 1.17</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">84.1 ADR</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Player 4: sNiper -->
+            <article data-player-card="sniper" role="button" tabindex="0" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform duration-150">
+              <div class="aspect-[3/4] bg-success border-b-2 border-outline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCad39KybGCexJU7lsSZGDTnMEUeI_MkWdt5IS_TqUL--G0xV4zsLnY5br8pQJ8k0TM8Z_WU-lpux4RF2KS0vIM1VwrQUPjmX3hLJhF61GfC716y2pqPkNFRM8IYswAewAbw1R7fJVNkpOqV2M1qFPAsQ56EOiHW34c0U0KKQ0IB7UU-7TcIKI3on3YhMubdQ5_3Ar92oCzAWODp-yVxBciAhKvDz7clAbPQ0BWG1COB6vM8paEURdK" alt="sNiper — Rifler Exomaly CS2" class="w-full h-full object-cover object-top grayscale contrast-125">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">sNiper</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Jakub Wiśniewski</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-success px-2 py-0.5 rounded-sm bg-success border-2 border-outline">RIFLER</span>
+                </div>
+                <div class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">RATING 1.15</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">79.5 ADR</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Player 5: neko -->
+            <article data-player-card="neko" role="button" tabindex="0" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform duration-150">
+              <div class="aspect-[3/4] bg-primary-container border-b-2 border-outline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCe4ly6WZamARSlPsd3VNzWGuq2ucAAGjMGzidaFl7xz1ngn1B06pgUqfcgciMAjRWT5AtFTO4gWzQZu8hO1h2Q1E9Kmh1br0A9GMNLGxu3vsqsHurKd0PvAhyYD26IxiJbhc9bOW95ylJKVK8VSPscxdkjmUi0fTSnxCH2NYIInI6VLjHYdRXw1q9kNGzS3xiO1IyoLozeFoP3e1IqdADdkqnDZqpTzQjhDZadHYC0OAqPRL5ZhA" alt="neko — Lurker Exomaly CS2" class="w-full h-full object-cover object-top grayscale contrast-125">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">neko</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Oskar Kamiński</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container px-2 py-0.5 rounded-sm bg-primary-container border-2 border-outline">LURKER</span>
+                </div>
+                <div class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">RATING 1.12</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">76.9 ADR</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div data-roster-panel="academy" hidden class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+            <!-- Academy 1: z3ro -->
+            <article data-player-card="z3ro" role="button" tabindex="0" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform duration-150">
+              <div class="aspect-[3/4] bg-primary border-b-2 border-outline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTYbqGcnPs-4eYe_9zenWdExgkROBG026EOx5hghxPRg5eb9_QCcUSrSwkTv5-jvCNQIoJkmEI1RfnkRvmycNEuoobAv1Ob6MgjkIOO7maHlh33kEij3yvr3DR2FYG2yUloKVr1HZmJJ-ZI15T9YdluyxaZdyXggepmL1lKWWc_lFfk68UUhYhNdLKa7LxL7nXqm4zbrJ8aaVtFHaEk05O7GevDEZqJ_4b2ePHTaUJTM9qlJ3W" alt="z3ro — IGL Akademia Exomaly CS2" class="w-full h-full object-cover object-top grayscale contrast-125">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">z3ro</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Bartosz Lis</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary px-2 py-0.5 rounded-sm bg-primary border-2 border-outline">IGL</span>
+                </div>
+                <div class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3120 ELO</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">1.08 HLTV</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Academy 2: f1ash -->
+            <article data-player-card="f1ash" role="button" tabindex="0" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform duration-150">
+              <div class="aspect-[3/4] bg-secondary border-b-2 border-outline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAboM6Gxs6OzMRFCKVJ7v3v5EAR6W7nVfMRncDevnHxyI4jiEqkKUl3UylrV49pXmzs1n7OFIwVydsyeNCoH0RAMc_cPAyE_UoXHnipVPz56lm-b84ixPG3Suz7wITPAYhUT_u3n0iwfowaC-Ma-DkEJXMU2QMIbJJpq1psWuGHorGWN5JDU6d3U5v5Xqw13b11eZDesLIuoLPq38v0GMA7P6fafB7c12rs_5116ppF4pgKUZHePI" alt="f1ash — AWPer Akademia Exomaly CS2" class="w-full h-full object-cover object-top grayscale contrast-125">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">f1ash</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Szymon Mazur</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary px-2 py-0.5 rounded-sm bg-secondary border-2 border-outline">AWP</span>
+                </div>
+                <div class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3280 ELO</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">1.21 HLTV</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Academy 3: k0bra -->
+            <article data-player-card="k0bra" role="button" tabindex="0" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform duration-150">
+              <div class="aspect-[3/4] bg-tertiary border-b-2 border-outline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyH2fd_awWX9Jie2bRQ6yjwJa7AFSYRdgsa_rF_t4A6_juj1kFu3YiBgEyI2kSL-PfkEKlKUpnQ525THErK8c_r-KJgt2SbhNyNL1zVEpCMkUTOE6idCnvv2ZTAibfdJJht9Ln1Kx-FJ9RqfJb-umYLsBs4uqb1bM1yFoALNRdAeKoNmkRd-4d1kA-YvBHewyWp4gLpIoohPB7AtL5ZsIevK5C6Taq6zNFagu0pPhCoy9ZVFLEmDM" alt="k0bra — Entry Fragger Akademia Exomaly CS2" class="w-full h-full object-cover object-top grayscale contrast-125">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">k0bra</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Dawid Kaczmarek</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-tertiary px-2 py-0.5 rounded-sm bg-tertiary border-2 border-outline">ENTRY</span>
+                </div>
+                <div class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3040 ELO</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">1.15 HLTV</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Academy 4: ryu -->
+            <article data-player-card="ryu" role="button" tabindex="0" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform duration-150">
+              <div class="aspect-[3/4] bg-success border-b-2 border-outline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8_K7OKr-g-eujy78jkjbODnfGRPeH5GbZrYV6h0WmZkW2XxJ5kEeZ3MKlJyC5tbERGNxJnlKAiBTLMAELp4K0ZLkMWDgIymwbF1qip6vE9tfKgB9izHbkL-fXUrSSbR_R8stufgYIihFugCxR1q3T1yWnk3Y1_VVCCxKDm6oWtYKP0ILNad-WMVU_L8o1-lBJ1rMdw8bIIIJJLryvfZuLDcLYel0ZdljO6K2fC5vQYxF6nY5D" alt="ryu — Rifler Akademia Exomaly CS2" class="w-full h-full object-cover object-top grayscale contrast-125">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">ryu</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Igor Pawlak</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-success px-2 py-0.5 rounded-sm bg-success border-2 border-outline">RIFLER</span>
+                </div>
+                <div class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2990 ELO</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">1.12 HLTV</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Academy 5: m1lo -->
+            <article data-player-card="m1lo" role="button" tabindex="0" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform duration-150">
+              <div class="aspect-[3/4] bg-primary-container border-b-2 border-outline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcF6SsU6dWZgPt00xsUsy_-R3LR_V5Ln2DhjSfin9WNb519_uOADG5xh9fBwHZ80iolycf3Hg-YQPpetPO93zl8LolZrZ4ahqsl8sWx_W2Q0bVOezRMbMMGFL52Et2DkWzZexq8pGi8Ns_AwTMbRRklslpHGtLSRUSdhOx_OinsqoCKorwr8dMTxJym0RZlQ89x8_SgJ9ZP93TarFNYckyD5Crsh0KBlPoGtL5xOvCPuZBTSA-Sw" alt="m1lo — Lurker Akademia Exomaly CS2" class="w-full h-full object-cover object-top grayscale contrast-125">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">m1lo</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Filip Grabowski</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container px-2 py-0.5 rounded-sm bg-primary-container border-2 border-outline">LURKER</span>
+                </div>
+                <div class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2950 ELO</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">1.10 HLTV</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Match Calendar & Results Section -->
+      <section id="mecze" data-page-panel="mecze" hidden class="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Harmonogram i wyniki</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Oficjalne spotkania dywizji CS2 w ligach i turniejach.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div role="tablist" aria-label="Filtr spotkań" class="inline-flex items-center p-1 rounded-full bg-surface-container border-2 border-outline shadow-comic-sm gap-1">
+                <button type="button" role="tab" id="tab-upcoming" aria-selected="true" aria-controls="panel-upcoming" class="px-gutter-lg py-2 rounded-full bg-primary border-2 border-outline text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">Nadchodzące</span>
+                </button>
+                <button type="button" role="tab" id="tab-results" aria-selected="false" aria-controls="panel-results" class="px-gutter-lg py-2 rounded-full border-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">Ostatnie wyniki</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- League Filter Pills -->
+          <div aria-label="Filtr lig" class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-league-filter="all" class="px-gutter-md py-1.5 rounded-full bg-primary border-2 border-outline shadow-comic-sm font-label text-label-md text-on-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Wszystkie</span>
+            </button>
+            <button type="button" data-league-filter="starter" class="px-gutter-md py-1.5 rounded-full bg-surface-container border-2 border-outline font-label text-label-md text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">StarterLeague</span>
+            </button>
+            <button type="button" data-league-filter="arrmy" class="px-gutter-md py-1.5 rounded-full bg-surface-container border-2 border-outline font-label text-label-md text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">ArrMy</span>
+            </button>
+            <button type="button" data-league-filter="turnieje" class="px-gutter-md py-1.5 rounded-full bg-surface-container border-2 border-outline font-label text-label-md text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Turnieje</span>
+            </button>
+          </div>
+
+          <!-- Upcoming Matches Panel -->
+          <div id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-league="starter" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary border-2 border-outline">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-tertiary">DZIŚ · 19:30 CET</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">BO3</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Exomaly vs 9INE</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">StarterLeague · Faza Grupowa</p>
+              </div>
+              <footer class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">TWITCH.TV/STARTERLEAGUE</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">arrow_forward</span>
+              </footer>
+            </article>
+
+            <article data-league="arrmy" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">17.12.2026 · 18:00 CET</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">BO3</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Exomaly vs Sangal</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">ArrMy · Ćwierćfinał Play-Off</p>
+              </div>
+              <footer class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">MAP POOL: MIRAGE / ANCIENT</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">schedule</span>
+              </footer>
+            </article>
+
+            <article data-league="turnieje" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">20.12.2026 · 20:30 CET</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">BO1</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Exomaly vs Monte</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Turnieje · BLAST RMR Open Qualifier</p>
+              </div>
+              <footer class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">HLTV MATCHPAGE</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">schedule</span>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Results Panel (hidden by default) -->
+          <div id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-league="starter" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-success border-2 border-outline text-on-success">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">WIN 2:0</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">11.12.2026</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Exomaly vs Permitta</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">StarterLeague · Mirage 13:7, Nuke 13:9</p>
+              </div>
+              <footer class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">MVP: VORTEX (1.42)</span>
+              </footer>
+            </article>
+
+            <article data-league="arrmy" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-success border-2 border-outline text-on-success">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">WIN 2:1</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">08.12.2026</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Exomaly vs B8</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">ArrMy · Ancient 13:10, Inferno 13:11</p>
+              </div>
+              <footer class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">MVP: M4T1 (1.31)</span>
+              </footer>
+            </article>
+
+            <article data-league="turnieje" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-error border-2 border-outline text-on-error">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">LOSS 1:2</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">04.12.2026</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Exomaly vs SAW</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Turnieje · Elisa Invitational · Anubis 11:13, Dust2 9:13</p>
+              </div>
+              <footer class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">MVP: SNIPER (1.19)</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: O nas Section -->
+      <section id="o-nas" data-page-panel="o-nas" hidden class="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary bg-primary px-3 py-1 rounded-full border-2 border-outline shadow-comic-sm w-fit uppercase tracking-wider">O NAS · WARSZAWA</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Organizacja zbudowana pod wynik.</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Exomaly powstało w Warszawie w 2024 roku z myślą o stabilnym rozwoju polskich graczy Counter-Strike 2. Zapewniamy pełne zaplecze analityczne, regularne bootcampy i ścieżkę awansu z akademii do pierwszego składu.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-3 gap-gutter-md items-stretch">
+            <div class="rounded bg-primary border-2 border-outline shadow-comic p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-primary tabular-nums">68%</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Winrate w ostatnich 3 miesiącach</span>
+            </div>
+            <div class="rounded bg-secondary border-2 border-outline shadow-comic p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-secondary tabular-nums">#28</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-secondary">Pozycja w rankingu HLTV EU</span>
+            </div>
+            <div class="rounded bg-tertiary border-2 border-outline shadow-comic p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-tertiary tabular-nums">4</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-tertiary">Finały LAN w sezonie 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 5: Partners Section -->
+      <section id="partnerzy" data-page-panel="partnerzy" hidden class="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Partnerzy oficjalni</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Marki wspierające zaplecze sprzętowe, sieciowe i treningowe Exomaly.</p>
+            </div>
+            <a href="mailto:kontakt@exomaly.gg" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary bg-primary px-gutter-lg py-2.5 rounded-full border-2 border-outline shadow-comic-sm hover:bg-secondary transition-colors duration-state-change ease-state-change">Zostań partnerem →</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-gutter-md items-stretch">
+            <div class="rounded bg-surface-container border-2 border-outline shadow-comic px-gutter-lg py-gutter-xl flex flex-col items-center justify-center gap-gutter-xs">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-wide uppercase">KRONOS GEAR</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary bg-primary px-2 py-0.5 rounded-sm border-2 border-outline">PERYFERIA PRO</span>
+            </div>
+            <div class="rounded bg-surface-container border-2 border-outline shadow-comic px-gutter-lg py-gutter-xl flex flex-col items-center justify-center gap-gutter-xs">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-wide uppercase">NEXUS FIBER</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary bg-secondary px-2 py-0.5 rounded-sm border-2 border-outline">ŁĄCZE GAMINGOWE</span>
+            </div>
+            <div class="rounded bg-surface-container border-2 border-outline shadow-comic px-gutter-lg py-gutter-xl flex flex-col items-center justify-center gap-gutter-xs">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-wide uppercase">VOLT LABS</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-tertiary bg-tertiary px-2 py-0.5 rounded-sm border-2 border-outline">SUPLEMENTACJA</span>
+            </div>
+            <div class="rounded bg-surface-container border-2 border-outline shadow-comic px-gutter-lg py-gutter-xl flex flex-col items-center justify-center gap-gutter-xs">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-wide uppercase">CORE GAMING</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-success bg-success px-2 py-0.5 rounded-sm border-2 border-outline">ODZIEŻ MECZOWA</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 6: Zarząd Section -->
+      <section id="zarzad" data-page-panel="zarzad" hidden class="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl">
+        <div class="flex flex-col gap-gutter-xl">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Zarząd i sztab</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Osoby odpowiedzialne za rozwój sportowy, operacje i partnerstwa Exomaly.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Jakub Kowalczyk</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">Kierunek strategiczny, rozwój marki oraz relacje biznesowe organizacji.</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary bg-secondary px-2 py-0.5 rounded-sm border-2 border-outline shrink-0">CEO</span>
+              </div>
+              <footer class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">ZAŁOŻYCIEL · WARSZAWA</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Tomasz Zielonka</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">Zarządzanie dywizją CS2, planowanie turniejowe oraz program Akademii.</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary bg-secondary px-2 py-0.5 rounded-sm border-2 border-outline shrink-0">SPORTS</span>
+              </div>
+              <footer class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">DYREKTOR SPORTOWY</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Patrycja Nowakowska</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">Współpraca ze sponsorami, akcje mediowe i obsługa partnerów.</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary bg-secondary px-2 py-0.5 rounded-sm border-2 border-outline shrink-0">BIZDEV</span>
+              </div>
+              <footer class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">HEAD OF PARTNERSHIPS</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 7: Aktualności Section -->
+      <section id="aktualnosci" data-page-panel="aktualnosci" hidden class="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl">
+        <div class="flex flex-col gap-gutter-xl">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Aktualności</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Najnowsze komunikaty z życia organizacji i dywizji Counter-Strike 2.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary bg-secondary px-2.5 py-0.5 rounded-full border-2 border-outline">TURNIER</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">12.12.2026</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Awans do fazy pucharowej ESL Challenger</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Po pewnym zwycięstwie 2:0 nad Permittą drużyna zapewniła sobie miejsce w ćwierćfinale.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t-2 border-outline">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">DYWIZJA CS2</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary bg-secondary px-2.5 py-0.5 rounded-full border-2 border-outline">AKADEMIA</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">05.12.2026</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Nabór do Exomaly Academy na sezon 2027</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Otwieramy testy dla młodych zawodników z rankingiem powyżej 2800 ELO na platformie FACEIT.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t-2 border-outline">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">REKRUTACJA</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary bg-secondary px-2.5 py-0.5 rounded-full border-2 border-outline">BOOTCAMP</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">28.11.2026</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Zimowe zgrupowanie w Warszawie</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pięcioosobowy skład przygotowuje nową pulę taktyk na mapy Mirage, Nuke i Ancient.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t-2 border-outline">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">TRENING</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Nasi streamerzy Section -->
+      <section id="streamerzy" data-page-panel="streamerzy" hidden class="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl">
+        <div class="flex flex-col gap-gutter-xl">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Nasi streamerzy</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Twórcy i ambasadorzy transmitujący rozgrywki CS2 oraz życie organizacji.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden">
+              <div class="aspect-[4/3] bg-primary border-b-2 border-outline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZRzISLAa8pdVosRnHVsNVvsPKEeTm7r9qm0v93w37JnVIYU24KEjXfMBYbWa3wEkjPgK6c7bm5zXrobH3NMlYyVg-8yMkxW2mMOjrutderFd7AmM4kWW1YIqfertl2fND58gyd-9H0Vg8MeiDgIn0Mm0wSQvJOJCtNkQWC35VzXx_ozg-T5iAkyqKHd6mZzRwn_ahs9wUZcZXPJSD9XlAHJciI_nheOy5DiMKcTygvowOB0tnOYR3" alt="Kuba xKuba — Streamer Exomaly CS2" class="w-full h-full object-cover object-top grayscale contrast-125">
+              </div>
+              <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary bg-secondary px-2.5 py-0.5 rounded-full border-2 border-outline">TWITCH · LIVE</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">3200+ ELO</span>
+                </header>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Kuba „xKuba”</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Codzienne streamy z FACEIT oraz taktyczne analizy dem z turniejów CS2.</p>
+                </div>
+                <footer class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">TWITCH.TV/XKUBA_CS</span>
+                  <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">live_tv</span>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden">
+              <div class="aspect-[4/3] bg-secondary border-b-2 border-outline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAP16zQMsNY8Wy2kJonWaSU4HdiFAEAWum8yyBnTkP8Cf3V_qxq0oA43o5lWN_XZdipg8g-X92gG3dDTEOcK1mRvh5gh5CuF1zOMIjm-7jLCOFMQ1qiK80iS0cArdCGcguM6ZWZSuyuIf2JapTLOBVtoGLmfb-_dmuIhTXb6tu64G16uuGw6AOKrq74uBT-aSAgAETK0h9_54bC7orEpTzdsGH6M19015oFh59NOZQB2YHTw7CLAas" alt="Maja majuu — Streamerka Exomaly CS2" class="w-full h-full object-cover object-top grayscale contrast-125">
+              </div>
+              <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary bg-secondary px-2.5 py-0.5 rounded-full border-2 border-outline">TWITCH &amp; YT</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">WATCHPARTY</span>
+                </header>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Maja „majuu”</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Oficjalne watchparty podczas meczów Exomaly, wywiady i kulisy bootcampów.</p>
+                </div>
+                <footer class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">TWITCH.TV/MAJUU</span>
+                  <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">live_tv</span>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden">
+              <div class="aspect-[4/3] bg-tertiary border-b-2 border-outline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXCoifv3iuUyZ2mAEM5hQkYBISiaVmTJK6k3xpZwoMGjXiuuFrmisPF2fvNPyE9DZZ9cw5Dk_YGzPoiUR9IYPnNuG8Sj8YqquqaANGGXJB8x5fJQS02yrczxhD-66EhvDamwSx8rIlmriGXZFCyvN3qymjLi3hYMYQ24yGGIpqEAWEOYqceU3KBjn7l9uvxjcDoX2yqGtww6SxWuPJsKFbR-gT9By9R0Nqqq2HuNK7mw6rg1txSw" alt="Dawid dawi — Twórca Exomaly CS2" class="w-full h-full object-cover object-top grayscale contrast-125">
+              </div>
+              <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary bg-secondary px-2.5 py-0.5 rounded-full border-2 border-outline">KICK &amp; TIKTOK</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">PORADNIKI</span>
+                </header>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Dawid „dawi”</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Poradniki granatów, skróty z turniejów oraz wspólne granie z widzami.</p>
+                </div>
+                <footer class="pt-gutter-sm border-t-2 border-outline flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">KICK.COM/DAWI_CS2</span>
+                  <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">live_tv</span>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 8: Polityka prywatności Section -->
+      <section id="polityka" data-page-panel="polityka" hidden class="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl">
+        <div class="flex flex-col gap-gutter-xl">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Polityka prywatności</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Zasady przetwarzania danych osobowych w serwisie Exomaly.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">01 · ADMINISTRATOR</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Exomaly Esports Sp. z o.o.</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Siedziba w Warszawie. Kontakt w sprawach ochrony danych osobowych: kontakt@exomaly.gg.</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">02 · ZAKRES DANYCH</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Kontakt i zgłoszenia</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Przetwarzamy wyłącznie dane przekazane dobrowolnie w korespondencji e-mail oraz zgłoszeniach do Akademii.</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between h-full rounded bg-surface-container border-2 border-outline shadow-comic p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">03 · PRAWA UŻYTKOWNIKA</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Dostęp i usunięcie</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Masz prawo do wglądu, sprostowania oraz żądania usunięcia swoich danych w dowolnym momencie.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="kontakt" class="border-t-2 border-outline bg-surface-container mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-7 h-7 rounded-sm bg-outline border-2 border-outline overflow-hidden flex items-center justify-center shrink-0">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0CAIAAABEtEjdAAAAA3NCSVQICAjb4U/gAAAKdnpUWHRSYXcgcHJvZmlsZSB0eXBlIEFQUDEAAFiFvZhbriS5DUT/exWzBL0oSsuhKMkYwLCN2f+HD7Oqbz98e2AY8GR2Z2WpMvUgI4Kh++Vv5x/nj9/9t3/98c/7+9/Pl984ivbypc02i6WURnodNaVcUo5Prq/j/Vkzd4UbfX8vr88+h6b23XP2+vR3n8ITvfas/H+9EJf56qd9HbYWTvqw9NnYKSb53Ri3ve/qL9rlx3Z7z6kka7GG8m4fX9f9PnqpylxmTT3XwrfWhTumTlvvraY/P9+DvMYt39YnhffHu+3HdeeP977Gpv4U//4OhdEi39pzf93l9VP7ed2V8VM/5SOm5fvYlHc/tP7QbjWS9O1o4+P9T7/fu8e952lo1jrY6s+X/PFUfj+3eDtmJsyvPWfl/nUnz9mJkoNKfZ83Lc6ZPOd0c+GMzzhq7tmz8tmyZXnaBj8Pvm3O+5w1aymllZJPaTx/aDsfM8nvUfUZ9zDuSIdnGn21fP7/570e4cnBw4Dqw4JcImOxUvIYV54iP3l/RLM9WPn8UH7p9DefGEsqr7fbi4T5gWvkuzzRXly/ZfuF3td7RCTmVZ4A5yIR8VFKz7tAaUIqRfrkR9GuStinWDZZhP7ULL1Anea51jqkdtGibWYrq75X0z4Q8ifH12fzf/XsjhD6OzYRv4heqpdGJsyR/uqLCNyYzP/b7a8bnlekrD7lgEOrx9Iq1TZRa5dVdNlze/V2Fp9jkpybrmolPqfo2GutuIU0O7tb3+Xs2qyYu65c+q6kalafeRnauK50L3m32nSNPb1MRG8tOVDnBi5dHF3pVY/n5DAJrfiPyzJtC9Csy5x7l6bDe93tHmpM0XroVjTVM848TLla03kciq52PAGmnHSppWlSdW0ZvntdheW4tNvvqH2WI+LCAvu0sp9orL3dq6ztd41M3NLqBkl2SUs3D54x+UEmVYCwLJlnduv5Uvt8rrQXkdR87DBZYn7OuH0y9LUOaAlW1Z6Hal91LzObulpiTUaB2DafGMHf83BYfKmvte24dp92iDRBZRU2IM3irklzK5VIk7/Rz6nOtY18DRUa+5Y8rdU7WLjqdUtym+90N7zrdz2TU7/OwkzvsHNIIZNa8TKZk7QyVYZX/ZR7+hpyzbcR5kzoBLnUu7s8Mwc1LrcUsTYZ0rzz3oC6ssiatVGtT4fLhGMfr/cMs7MJe2n9ym6dLN8mXPnNWOslktaaYyR2tMcoTfoDXgZbN7ACTMaajBzgY8Sp4F/AiLF4HMPSLlPNhQq5YEnr6gKaOyu81graTUmu/QCPeQ/ysO+6oGYtW6won+m9yLjA0tXObJt/mwg3qVJ2bnPRWb1iQkd72r6atoPIuoanveWZ/eJhRerkrGIMeay3vMYoqStoF4TtEDNygeCxfl2zjNLOYZEDjo2LQNJXLyuDbNdh8/a2yRK4Z/HVT6fAGcHL48jpQsJ/pSWBUpBD2G9ZPs4AtyCYxRCsbCyxSfLm58Q8lPJWtbQZ4UGm3e9QAUWrwMkDa/fm2cjnFWFZzJRZp6NlXRBJ6hD/pXOkum4tOhF33wEX0tcL06iip5IrA1ZbAGk9c9+6iw9if1vkx9umnJK6uxJZuZMxbjNFIYrt6r7PvGXQgTYiheu6o5Oxw3gEB8I34on8XL0hhpdK3QtqsPgyGX7Slo5orFhEkPyrvqX0MylKOLgNGmsftwQUjNkBgZYgxNjewLjpbBp0orM69Oy8EL0xJM+bN/A6J6sFjuH/o8HnbPwGbzdhOV46E1CpRPq2O0fI3y0bzaOrR76QGATknMjh3nvlfjdZbCgwjfBC+3BEsaMdyP1CscfAcSqWFdR1eliBUii+L3HZfSZB8w9Qwl4iPvDl2ox6kWR1Qe7FOtc6OopbUsjuPGEKThlW+uhUlT7wj1AzBUTgJujbqySEEEryetM9krN0QRzVWb9AStQcDGHfIi7TG7/3bWHwN1mlovHYsJBrxQNCc+S4H+lbIncVTVipegek96BGddiIKTEVTN0ObL/gVxXKuTop0Qp4OjWJuqfo3SH8cBMdQ8IRp45UnDRJcItdAKoQtGLdAJywzk2g8kGcN7CyhK7ncBO/ujSrTjbxReRoVlzm7gwQqu8qAxqg3YmiAIl7iopBjWD3ANuQAcdhUtyaIzH90uU4nVoC2E/aQxqkQC62VNKzUGfVkRZ7lqobeSkbm3aBDhSjJlHQ6oRSVG5hO6JpZsDsE9xRiiqEArjukTV8V1Q86YcIU8tZfcY2UFDuC7XzTse5nYxNoKNVqclckS8kt6Em3h+TRwXxHHAFmCegq/jts5W0CEWF2bWFGVDQyQqpFBvltwna+7A8vLaFHOMUPQBWAS0YRBsDagB/JAmJb6gZ5ARkyDTcRbhKQ8SirI6CGgQ5+wwsgK1Nb5hftAOvshT7AldUrEq/GBzq1VVSDS2odhXYoxsEeVnG9OXmiZ+oHMTelt8a2F0sD6+jhFlugrarM3/CgLxJKATyh3CdKD13uFIgMQ0Unwr2RrA4IR04SxxuJyqUlKQ76rgdgsBrSyONGORVsFjMQ5E2dIuNpdqMHJ4LUNAuOI3P2BWnRmSdCTt0Rn05Pejnk+Tbp9br28XXOHmu0KYoOTX0bkNYyhaxWmUCBysoQpQPKnY/xNvYYsHwEfLRGlUFYG9N42KrJvXzJIzaYT+VZt/rUkf5wMRAJYqk4/qQbDSekUPQJhgZjoC0gRupUexCv8ACxh9HRIIBO+TG3tDNbkmBBqHyCxBs1CdPONUxKLRU0sXcC5M2ABUVZzdAjrFMvRqOBXMHuIpllHOMoOcc9IWnQ7jBBMVHqChEApI0A8CoUMySmODjwvkQ44tdoyZjrPeNzMZ2Cy1GBSaGciGIDYOVaxhEiXydhj/BXAJVgyTLDhUsT3hkpoMaUqsi/o2iFs6C6HEHfkKi4WFDuoAKuJ0jLCGL4jozdqE07BdA8OLhvYHNTli+bKl7/IXk0eoN9ztqiM1ynBfeCKeIiUCLDhOwcfS8HJ4ylEjneB7/9UuQogxEtF8wyDKwKjA2jBvqO1rsI6KSqGV273NhoSs2FR3n2yNpyyn7Exs2buWBuI7aqMyDfOkGRFOiwlkM3MBjWyUPooWvDbmpxA2OgIeMsQSuCUNIccKnULZBAaUBrwV8cTCUmAVb2SKAUsHxs9GUglKypwihGjoJODaSQiz6mBvWuLNqoHDAwokPyC3Yu9krPaNTGZDMz3aJmYUERwfeSclH6Zone6ZMkUYTQKvFrCoQ8WjDMPWohdhT7ADV1GOHt6KII2uVfQj7ZEIB/0DEoLBhIbCfh7K4ozgGZ+3Zd+BW6iBb7FwADR6FyE5crhApAEr1zyEl8c6GNp59l4o2hTzjhsI+refPNZDiCEWWkcod7NkbRha5pFjvbncpfg/DTLlN7bNGCgMyM2FgDwpjUuCLhjTQW/2s8X8d4qwM8SE7RGLztSNSuJoLD3AxAIcdF/LibAZGslsq5pEtUPDJFjDYBCP+4kBFmnzUudjrnko+6kLVKkwisMgU1hvpTmcf9hlUHsgY9cYian/t3wng6p4pffk3PeunwSv/hHwAABDtSURBVHic7d3RddrY2gZg8q9zH3Vw1MGog9GpYNSBlQqGU0FwBSYVQCowqQC5AuQKjCtAroD/gjmejGNjDNraAj3P1cxaWclGhDfbm1efRiMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCuJEmSJIm9inPyKfYCAF6RZdkff/yRZVmSJHmePz4+pmkae1EAHCtJkpubm+0/lWUZe10AHOvq6mqz2bxI9vV6HXtdABwlz/PVarV9TZ7nsVcHwAclSTKbzV6N9e12O5lMYi8QgA/6888/fz2HeT6NybIs9gIB+Ig8zx8eHt7asC8WC91HgHOSpunt7e1bsb7dbsfjcew1AnCwNE33HK9vt9u6rh3FAJyNPM/379a32+18PncUA3Ae/vjjj+VyuT/Wm6ZxmxLAebi6utrzlenPRzFGCwD0XZIkX79+favg+MJ0Oo29XgD2StP05ubmwFhvmqYoithLBuBt79ZgXqiqylEMQH/lef7u96UvmCgA0F9XV1cfjfWmaUwBA+ipA2swL1RVpcYO0DsfqsG8YKIAQO98qAbzguGOAL3z0RrMC4Y7AvTLETWYn5koANAvR9RgXjDcEaBHjqvBvGC4I0AvnFKD+ZmJAv3xKfYC4PL9/vvvsZewT1EUZVmevte+v78vimK9XrexKE4l3HldURS//fbb7r+TJOn5+ambHqP79u2bJjv0XVmWJ/54znA4iuknO3deyrJsuVz6QoxD3N3dFUXRNE3shfDS/8VeAP0i2Tnc9fV1nueSvZ/s3PlbkiSr1cqUbd71+PhYlmVVVbEXwpvs3PlLkiTL5VKy864fP35kWSbZe06485fZbNbzSgx98N///tch+1n4V+wF0Auz2Uzhgf0eHx+LoqjrOvZCOIidO6PxeGzAE/t9//49yzLJDmdDpZ39DHc8U9oyg7ab6Rp7FfTX/f19WZY27OfIscxwZVl2e3sbexX017dv3/I8l+xnys59oJIkeXh4cLMSr3p6eirLcrFYxF4Ix9OWGaJdpV2y8yrDHS+DY5khWi6XKu286vr6OssyyX4B7NwHx81KvOrp6akoCvedXgw792GZTqdqbfzq7u4uTVPJDmdJpZ1XTSaT2H83aZ+2zFAURaH4yAsmClww4T4IprTzqx8/fpRlaQTYpXLmfvkkOy88PT0Z7njx7Nwv3K7Srh7DMxMFBsLO/ZJJdl74/v27iQJw9mazWewiBn1huCNcCMnOs7quPUARLoFKO8+m02nsv49AGyQ7O03TeHriYGnLXJosy1arVexVEN/d3V1ZlkaADZa2zEXZVdpjr4L4rq+v8zyX7ENm5345kiRZrVa+Nxs4wx3ZsXO/ELtKu2QfuB8/fhjuyI5wvxC3t7duVho4EwX4mYd1XILZbJbneexVEI3hjnCBJpNJ7MYdMS0WC1Ph4NKotA+ZiQLsoS1zxvI8V3wcLMMd2c8XqucqyzJPVhoswx15l537WUrTdLVaOWkdoKenp7IsF4tF7IXQd9oy5ydJktvbW8k+QPf390VRuO+UQziWOT+evzFM3759y7JMsnMgO/czM5vNJPvQmCjAEYT7OZlOp6pv5+Lu7u7E36Gu693tptPp1H2nfJQvVM9GWZaz2Sz2Kva5v78/MYOapjm9AXL6Dne9Xjv9ALrQ85uVDD8A+LAsyzabTewAf5OzYIAP63myb23bAT5q9/yN2Om9j5skoZ/03Ptr9/yNnhcftTign4R7f6m0A0cT7j01m82Kooi9CuBcCfc+Go/HblYCTiHce6csy5ubm9irAM6bcO+XLMt6fhsqcBaEe49kWXZ2T1b697//HXsJwCvMlumLJEkeHh7OcUr7p0/+FkHv2Ln3wq7Sfo7JDsCblstl7FtNjxf74gH00mw2i53PJ4l9/QD6ZzKZxA7nU8W+hAA90/Mp7QeKfRUB+qQoitix3I7YFxJ4hRJbHLtK+2XUY1QhoYd8LCNI03S1Wl1Gso+EO/SSnnvXkiS5vb29mGQH+smeq2ur1erCprTbuUMP2bl3yvM3AC7Nud+s9JbY1xUgnsuotL8q9qUFXvGv2AsYhLIsTWnvs99//z3P8zzPYy+ka03TfPnyxVPO4RhZlm02m9jb64BiX+Dj7e42iH39IttsNrHfBzhDF5/s27MN9ws+KPuo2G8FQTiWCejdSvvj4+N8Pn/+37quX/yAnCTJfD7//PlzuEUOk4OyZ3d3d7GXAOdmPp+/tVdar9dlWR7ym2RZ1uUm7giBr2L77NmfNU2TpmnsNwTOTVVVv36cDo/1Zz0PozAXL5SeX8yOjcfj2G8InKEXH6QjYv3ZeDyO8uE/RKvXLCzJ/rOqqmK/IXCe0jQtimIymVRVdXSsP9tzyBNXG5eqC5L9Zz9/2QNEtlgsYmfCK2JflYNI9p+dvtUA2pQkSV3XsZPhpdhX5X03NzexL1JfrNdr042gj5IkWa/XsSPiH2Jfkndc6kifI1RVZdY09FeWZU3TxA6Kv8W+HvtI9mfT6TT2uwG8p1fl99gX402SfadpGofscDb68w1h7CvxOsm+U9e1Q3Y4Mz0pv8e+DK+Q7DuLxcIhO5ylPpTfY1+DlyT7zmQyif1WACd4dchBl2JfgL8lSWKE73a7bZqmKIrY7wZwmujl99gX4C9JkqxWq4jXoSfqujYLDC5EkiQRy5GxX/1oJNn/Zz6fO2SHixKx/B77pUv2vxjxCJcpz/MomRL3VUv27XbbNM0AHwALAxKl/B7x9Ur27XZb17WjGLh8k8mk43CJ9Uol+9bkXhiUjsvvUV5jlmUPDw9dvsy+MVQAhqjL8nv3ry7Lss1m09kL7CGTe2Gguiy/d/zSJLvJvTBoaZp2U47s8kVJdpN7gY7K712+nCEnu6ECwN+KoggdOt28kIEnu8m9wEuhy+8dvISBJ7vJvcDrptNpuOgJvfiiKIac7Cb3AvuEK78HXXZ/HjjVPUMFgIMEKkeGW/CQk93kXuBQIcrvTdMEWu2Qk93kXuBjWi+/B7oDfsjJbnIvcIwWy+9VVYVY4WCTvWkafUfgeG2V30N83TfYZDe5F2jB6RkaYtjs169f28jJ82NyL9CaU8qRTdO0vs2czWbtpeXZMLkXaN/R+d56Hg0z2U3uBYI4rhwp2Vthci9BfYq9ACJLkqSqqt9+++3AX//ly5d2D4hns9nlnUs8PT3Vdb3nF1RVZa4AQQl3RlmWVVX1+fPnd3/l9fV1u5EUPdm/f/++Xq+bptmfxc/qug533xZAyw4pv7fe6Ih4GrNer8fjsVMR4PLtL0e2m+xJksRK9qqqPPICGJa38r31ZF+tVh1n+o5jbmCgfi1HXkayG58LDN1isbiwZDc+F2CUJMlkMplMJu2OJ4yV7NPptMVXAcDfoiS7O/sBAoqS7HVdu7MfIJQ0TbtP9sViocMOEEqWZZvNpuNk9yQjgIC6T3Z9R4Cwuk92TzICCKv7ZNd3BAir42TXdwQIruNk13cECK7jZNd3BAhu/8Tg1uk7AgTXZbLrOwJ0octk13cE6EKXya7vCNCFzpK9aRrPxgPoQmfJru8I0JHOkn0+nztkB+jCbDbrJtn1HQE60k2yN03jKAagI90ke1VVjmIAOtJNsus7AnSng2TXdwToVAfJru8I0KkOkl3fEaA7SZKsVqvQya7vCNCdDpJd3xGgUx0ku74jQKc6SPbJZBL7VQIMSehk13cE6FroZK/rOk3T2K8SYEhCJ7u+I0DXsix7eHgIl+xlWcZ+iQADk2XZZrMJFOvr9VrfEaBrQZNd3xEggqDJru8IEEG4ZNd3BIgjXLLrOwLEES7Z9R0B4ijLMlCy6zsCxFGWZYhY13cEiCZQsi8WC0cx0DefYi+AjpRlOZvNWv9tr6+vW688Xl1d+Uq2A9+/f1+v17FXAZwgxJ69aZo8z9td59XVVdApCLywXC5bfxOBjoRI9nb7jkmSiPWIRDycnxDJPp/PW1xhmqYdPKmVdy2XS9+dwHn4+vVru5//pmna7TsGnX/AR61WK/kOfTebzdr95Lfed8zzXLL3jXyHXms92VvvOwbqZXI6+Q491Xqyt152bP28iHbJd+iddpM9RN+x9X97CEG+Q4+0m5utz3dMkuT29rbFFRLUarVyNxnE126yt9t3HIV/ADchbDYbU4MgmnZ3xK33HUejUZZlkv1MyXeIo90dcYj5jsrs506+Q9faTfYQ8x3DjY+nS/IdutNuso/H49ZXqMx+SeQ7dKHFZA/RdxyNRjc3N60sj/6Q7xBWi8le13WIOrMy+6WS7xBKi8k+nU5DLG+5XLayPPpJvkP72uoUhug7jpTZB0O+Q5va6hTWdR3ik5llmQduDId8h3a0leyBnmetzD5Am83GI5zgJG1FZ4i+40jlcdhCnO/BILSS7IH6jiPJjnyHI7SS7IH6jiOVR/5HvsMHtJLsIfqOO5Kdn8l3OMjpjxgN1HccqTzyBvkO7zj9IDtQ33Ek2dlLvsObTk/21p96+kzlkXfJd3jFickebsM+auOkiIGQ7/APpyR70zSBauynr40Bku/wl1PSs6qqoM8y/vPPP1v82DMQ8h2OT/bQG/aRyiMnkO8M2tH74tAb9iRJJDsnms1m4f6KQn8dl57hOuzPVB5pi3xncI5L9kCTHX/W1uB42JHvDMgRyd40TVEUoRemzE4I8p1BOCLZO9iwj0ajoigkO4HIdy7cR5O9mw37SJmd8OQ7F+ujyT6dTjvYsI9Go69fvwb5NMM/yXcu0IeSfb1ed/YYM5VHuiTfuRwfbRZ2tmEfjUZFUYT7GMOr5HtQ/4q9gKFIkmS5XB440uvx8bEsy6qqAi/qb03TdPZnwc7uRo0vX77EXggc60N79slk0tmG/Wd5nldVFXSnBr+yfw/kU+wFXL7D9+z39/dlWdZ13cGq3pJlWZR/WuibLMvSNM2yLMuyz58/B/2z6rr+z3/+48dHzsnhe/Zwj9eAE6Vpmuf5ZDKZz+eBfrxbrVZ2FZyNA5M96OM1IITnuF8sFnVdy3cG5JBkb5rGhp3LkGVZURQnxr18p+8Omc0SelovxJXneVmW0+l0vV7Ldy7Bu8neweM1oFeyLJtOpwfu6KfTaez1wi/eTXYbdoYsTdPxeLw/5R8eHmIvE/5pf7LbsMOz/SmvYkCP7E/2bqb1wtlJ07Qsy8Vi8bwHms/nfrqlL/Yke2fTeuGsJUnS2Zg8OMieZLdhBzhLbz3dwoYd4FxlWfZqsnc5rReANiVJ8vDw8CLWu3y8BgDtu729tWEHuCjj8diGHeCivDhqj/V4DQBa8/NRu2m9ABfi+ajdtF6gtzxm72OSJNk9eKyqqrjPwwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAML4f6F8I2ggAPwEAAAAAElFTkSuQmCC" alt="Logo Exomaly" class="w-full h-full object-contain">
+          </div>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">© 2027 Exomaly</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="mailto:kontakt@exomaly.gg" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface hover:underline">KONTAKT@EXOMALY.GG</a>
+          <button type="button" data-page-tab="sklad" data-roster-subtab="main" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">SKŁAD CS2</button>
+          <button type="button" data-page-tab="mecze" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">MECZE</button>
+          <button type="button" data-page-tab="partnerzy" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">PARTNERZY</button>
+          <button type="button" data-page-tab="polityka" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">POLITYKA PRYWATNOŚCI</button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var pageTabs = document.querySelectorAll('[data-page-tab]');
+      var pagePanels = document.querySelectorAll('[data-page-panel]');
+      var rosterPanels = document.querySelectorAll('[data-roster-panel]');
+      var rosterSubtabs = document.querySelectorAll('#sklad [data-roster-subtab]');
+      var rosterHeading = document.getElementById('roster-heading');
+      var rosterMeta = document.getElementById('roster-meta');
+
+      function switchRosterSubtab(subId) {
+        for (var r = 0; r < rosterPanels.length; r++) {
+          var rp = rosterPanels[r];
+          rp.hidden = rp.getAttribute('data-roster-panel') !== subId;
+        }
+        for (var s = 0; s < rosterSubtabs.length; s++) {
+          var sb = rosterSubtabs[s];
+          var active = sb.getAttribute('data-roster-subtab') === subId;
+          if (active) {
+            sb.classList.add('bg-primary', 'border-outline', 'text-on-primary');
+            sb.classList.remove('border-transparent', 'text-on-surface-variant');
+          } else {
+            sb.classList.remove('bg-primary', 'border-outline', 'text-on-primary');
+            sb.classList.add('border-transparent', 'text-on-surface-variant');
+          }
+        }
+        if (rosterHeading && rosterMeta) {
+          if (subId === 'academy') {
+            rosterHeading.textContent = 'Akademia CS2';
+            rosterMeta.textContent = 'SEZON 2026 · LIGA ESEA MAIN';
+          } else {
+            rosterHeading.textContent = 'Główny skład CS2';
+            rosterMeta.textContent = 'SEZON 2026 · RANKING HLTV #28';
+          }
+        }
+      }
+
+      function switchPageTab(targetId) {
+        for (var i = 0; i < pagePanels.length; i++) {
+          var panel = pagePanels[i];
+          var isMatch = panel.getAttribute('data-page-panel') === targetId;
+          panel.hidden = !isMatch;
+          panel.classList.remove('comic-pop');
+          if (isMatch) {
+            void panel.offsetWidth;
+            panel.classList.add('comic-pop');
+          }
+        }
+        var navButtons = document.querySelectorAll('header nav > [data-page-tab], header nav > div > [data-page-tab]');
+        for (var j = 0; j < navButtons.length; j++) {
+          var btn = navButtons[j];
+          var isActive = btn.getAttribute('data-page-tab') === targetId;
+          if (isActive) {
+            btn.setAttribute('aria-current', 'page');
+            btn.classList.add('bg-primary', 'border-outline', 'shadow-comic-sm', 'text-on-primary');
+            btn.classList.remove('border-transparent');
+          } else {
+            btn.removeAttribute('aria-current');
+            btn.classList.remove('bg-primary', 'border-outline', 'shadow-comic-sm', 'text-on-primary');
+            btn.classList.add('border-transparent');
+          }
+        }
+      }
+
+      var leagueButtons = document.querySelectorAll('#mecze [data-league-filter]');
+      var allLeagueTriggers = document.querySelectorAll('[data-league-filter]');
+      var matchCards = document.querySelectorAll('[data-league]');
+
+      function filterLeague(league) {
+        var activeLeague = league || 'all';
+        for (var c = 0; c < matchCards.length; c++) {
+          var card = matchCards[c];
+          card.hidden = activeLeague !== 'all' && card.getAttribute('data-league') !== activeLeague;
+        }
+        for (var b = 0; b < leagueButtons.length; b++) {
+          var lb = leagueButtons[b];
+          var isSel = lb.getAttribute('data-league-filter') === activeLeague;
+          if (isSel) {
+            lb.classList.add('bg-primary', 'text-on-primary', 'shadow-comic-sm');
+            lb.classList.remove('bg-surface-container', 'text-on-surface');
+          } else {
+            lb.classList.remove('bg-primary', 'text-on-primary', 'shadow-comic-sm');
+            lb.classList.add('bg-surface-container', 'text-on-surface');
+          }
+        }
+      }
+
+      for (var lf = 0; lf < allLeagueTriggers.length; lf++) {
+        allLeagueTriggers[lf].addEventListener('click', function () {
+          filterLeague(this.getAttribute('data-league-filter'));
+        });
+      }
+
+      for (var k = 0; k < pageTabs.length; k++) {
+        pageTabs[k].addEventListener('click', function () {
+          var target = this.getAttribute('data-page-tab');
+          var sub = this.getAttribute('data-roster-subtab');
+          var league = this.getAttribute('data-league-filter');
+          if (target) switchPageTab(target);
+          if (sub) switchRosterSubtab(sub);
+          if (league) filterLeague(league);
+        });
+      }
+
+      for (var m = 0; m < rosterSubtabs.length; m++) {
+        rosterSubtabs[m].addEventListener('click', function () {
+          var sub = this.getAttribute('data-roster-subtab');
+          if (sub) switchRosterSubtab(sub);
+        });
+      }
+
+      var tabUpcoming = document.getElementById('tab-upcoming');
+      var tabResults = document.getElementById('tab-results');
+      var panelUpcoming = document.getElementById('panel-upcoming');
+      var panelResults = document.getElementById('panel-results');
+
+      function activateTab(showUpcoming) {
+        if (showUpcoming) {
+          tabUpcoming.setAttribute('aria-selected', 'true');
+          tabResults.setAttribute('aria-selected', 'false');
+          tabUpcoming.classList.add('bg-primary', 'border-outline', 'text-on-primary');
+          tabUpcoming.classList.remove('border-transparent', 'text-on-surface-variant');
+          tabResults.classList.remove('bg-primary', 'border-outline', 'text-on-primary');
+          tabResults.classList.add('border-transparent', 'text-on-surface-variant');
+          panelUpcoming.hidden = false;
+          panelResults.hidden = true;
+        } else {
+          tabResults.setAttribute('aria-selected', 'true');
+          tabUpcoming.setAttribute('aria-selected', 'false');
+          tabResults.classList.add('bg-primary', 'border-outline', 'text-on-primary');
+          tabResults.classList.remove('border-transparent', 'text-on-surface-variant');
+          tabUpcoming.classList.remove('bg-primary', 'border-outline', 'text-on-primary');
+          tabUpcoming.classList.add('border-transparent', 'text-on-surface-variant');
+          panelResults.hidden = false;
+          panelUpcoming.hidden = true;
+        }
+      }
+
+      if (tabUpcoming && tabResults) {
+        tabUpcoming.addEventListener('click', function () { activateTab(true); });
+        tabResults.addEventListener('click', function () { activateTab(false); });
+      }
+    })();
+  </script>
+
+  <!-- Player Profile Comic Modal -->
+  <div id="player-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pm-nick" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-black/80">
+    <div class="w-full max-w-2xl rounded-lg bg-surface-container border-[3px] border-outline shadow-comic-lg overflow-hidden comic-pop">
+      <div class="flex items-center justify-between px-gutter-lg py-gutter-md border-b-2 border-outline bg-surface-container-low">
+        <div class="flex items-center gap-gutter-sm">
+          <span id="pm-role" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary bg-secondary px-2.5 py-0.5 rounded-sm border-2 border-outline">IGL</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">PROFIL ZAWODNIKA · CS2</span>
+        </div>
+        <button type="button" id="pm-close" aria-label="Zamknij profil" class="w-8 h-8 rounded-full bg-primary text-on-primary border-2 border-outline shadow-comic-sm flex items-center justify-center hover:bg-secondary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-lg grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center">
+        <div class="sm:col-span-5">
+          <div class="aspect-[3/4] rounded border-2 border-outline shadow-comic overflow-hidden bg-surface-container-low">
+            <img id="pm-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDdi3MYqLHnsnP9uw4cedsTwJ6-ILWAgpxlx5yWnBmb0QtkMu2Ncy9O6KH3MZocRU53s16Mh8YNPs5_JJPA4pGra8sFHe7NAkmiMJyFgOdKtuOjhJmI5oyOojJYILM9FCoU2DcI2fdrsbBqycOmukvj2pyvS8ntCRzm4gvy9KE8o5_IEHCCV159RnaxQQm0dbvyl8Idx5AgQ00lsoggL8ZsFOUIW8d0SqKrlL4qRWHtpqQfnJF8SQ" alt class="w-full h-full object-cover object-top grayscale contrast-125">
+          </div>
+        </div>
+
+        <div class="sm:col-span-7 flex flex-col gap-gutter-md">
+          <div>
+            <h3 id="pm-nick" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-surface">kR1z</h3>
+            <p id="pm-name" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">Krzysztof Nowak · Polska</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="rounded-sm bg-surface-container-low border-2 border-outline p-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant block">RATING 2.1</span>
+              <span id="pm-rating" data-design-text-token="headline-sm" class="font-display text-headline-sm text-on-surface tabular-nums">1.09</span>
+            </div>
+            <div class="rounded-sm bg-surface-container-low border-2 border-outline p-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant block">ADR</span>
+              <span id="pm-adr" data-design-text-token="headline-sm" class="font-display text-headline-sm text-on-surface tabular-nums">74.2</span>
+            </div>
+            <div class="rounded-sm bg-surface-container-low border-2 border-outline p-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant block">HS%</span>
+              <span id="pm-hs" data-design-text-token="headline-sm" class="font-display text-headline-sm text-on-surface tabular-nums">54%</span>
+            </div>
+            <div class="rounded-sm bg-surface-container-low border-2 border-outline p-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant block">ULUBIONE MAPY</span>
+              <span id="pm-maps" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">Mirage, Nuke</span>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t-2 border-outline flex flex-col gap-1">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">SPRZĘT &amp; USTAWIENIA</span>
+            <p id="pm-gear" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Logitech G Pro X Superlight 2 · 400 DPI · Sens 1.85</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="b144c08c78e08e31===../../images/cartoon_kriz.jpg|||374263c7ba4f5911===../../images/cartoon_vortex.jpg|||35ea4fbd8779f668===../../images/cartoon_mati.jpg|||9c9a75c7d6ec7b35===../../images/cartoon_sniper.jpg|||b0ee86d47e731270===../../images/cartoon_neko.jpg|||f6ada93ab9d4dc07===../../images/cartoon_z3ro.jpg|||82397e9275d860ca===../../images/cartoon_f1ash.jpg|||a3b6b866a2442ec2===../../images/cartoon_k0bra.jpg|||8d209ce3f5ae48b4===../../images/cartoon_ryu.jpg|||73e3e44a5fafd2a4===../../images/cartoon_m1lo.jpg">
+    (function () {
+      var players = {
+        kriz: { nick: 'kR1z', name: 'Krzysztof Nowak · Polska', role: 'IGL', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDdi3MYqLHnsnP9uw4cedsTwJ6-ILWAgpxlx5yWnBmb0QtkMu2Ncy9O6KH3MZocRU53s16Mh8YNPs5_JJPA4pGra8sFHe7NAkmiMJyFgOdKtuOjhJmI5oyOojJYILM9FCoU2DcI2fdrsbBqycOmukvj2pyvS8ntCRzm4gvy9KE8o5_IEHCCV159RnaxQQm0dbvyl8Idx5AgQ00lsoggL8ZsFOUIW8d0SqKrlL4qRWHtpqQfnJF8SQ', rating: '1.09', adr: '74.2', hs: '54%', maps: 'Mirage, Nuke', gear: 'Logitech G Pro X Superlight 2 · 400 DPI · Sens 1.85' },
+        vortex: { nick: 'vortex', name: 'Michał Kowalski · Polska', role: 'AWP', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCzsoC0CH7dBuCQam1DHF0Stzgm_O87kmL4ssV2x4xvbh4FUwIzk6pdISj3KRhat0WLTSOFPPP993HO6LRa2PdFNgVfTnTp9VW86pJ-EjsUSPAsDCcpvckjshjUBXdg014hZPYM8BN5YzxxYJYqIL9QfpNYndSn9NcvBh1pDGj3v93IhqhXNdzJbWmKOr9nuOx92M_uANWLb31NpPAE429Vm4GtvghfcpxsOWrNIR_vxOjFw50PWloqRQ', rating: '1.24', adr: '86.8', hs: '39%', maps: 'Mirage, Ancient', gear: 'ZOWIE EC2-CW · 800 DPI · Sens 1.05 · Zoom 1.0' },
+        mati: { nick: 'm4t1', name: 'Mateusz Zieliński · Polska', role: 'ENTRY', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAcKKXBVvKY7-z8EXRgNAOn8OmC8OW2E61kb6XnC1CYJFY4eBKPm4rmyZw3kayJfscAxxpvI4DjJJU1j09qqqY4UBUHEJRz_kzDszDeBbuEdYpwDUBITYL82ereud6mvz7IFhA6EhfX_tZ_XozpqlMNFE6z2G7Mj9favweDMxRqYVAEnejIlt05PUuv3SB6Wz7L-UheGHbGVNc4bHzMBKDwW0kna8jtz19MjlVVqdKWrv0Jki3beg', rating: '1.17', adr: '84.1', hs: '61%', maps: 'Inferno, Anubis', gear: 'Razer Viper V3 Pro · 400 DPI · Sens 2.10' },
+        sniper: { nick: 'sNiper', name: 'Jakub Wiśniewski · Polska', role: 'RIFLER', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCad39KybGCexJU7lsSZGDTnMEUeI_MkWdt5IS_TqUL--G0xV4zsLnY5br8pQJ8k0TM8Z_WU-lpux4RF2KS0vIM1VwrQUPjmX3hLJhF61GfC716y2pqPkNFRM8IYswAewAbw1R7fJVNkpOqV2M1qFPAsQ56EOiHW34c0U0KKQ0IB7UU-7TcIKI3on3YhMubdQ5_3Ar92oCzAWODp-yVxBciAhKvDz7clAbPQ0BWG1COB6vM8paEURdK', rating: '1.15', adr: '79.5', hs: '58%', maps: 'Ancient, Dust2', gear: 'VAXEE XE Wireless · 400 DPI · Sens 1.90' },
+        neko: { nick: 'neko', name: 'Oskar Kamiński · Polska', role: 'LURKER', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCe4ly6WZamARSlPsd3VNzWGuq2ucAAGjMGzidaFl7xz1ngn1B06pgUqfcgciMAjRWT5AtFTO4gWzQZu8hO1h2Q1E9Kmh1br0A9GMNLGxu3vsqsHurKd0PvAhyYD26IxiJbhc9bOW95ylJKVK8VSPscxdkjmUi0fTSnxCH2NYIInI6VLjHYdRXw1q9kNGzS3xiO1IyoLozeFoP3e1IqdADdkqnDZqpTzQjhDZadHYC0OAqPRL5ZhA', rating: '1.12', adr: '76.9', hs: '56%', maps: 'Nuke, Inferno', gear: 'Logitech G Pro X Superlight 2 · 800 DPI · Sens 0.95' },
+        z3ro: { nick: 'z3ro', name: 'Bartosz Lis · Akademia', role: 'IGL', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCTYbqGcnPs-4eYe_9zenWdExgkROBG026EOx5hghxPRg5eb9_QCcUSrSwkTv5-jvCNQIoJkmEI1RfnkRvmycNEuoobAv1Ob6MgjkIOO7maHlh33kEij3yvr3DR2FYG2yUloKVr1HZmJJ-ZI15T9YdluyxaZdyXggepmL1lKWWc_lFfk68UUhYhNdLKa7LxL7nXqm4zbrJ8aaVtFHaEk05O7GevDEZqJ_4b2ePHTaUJTM9qlJ3W', rating: '1.08', adr: '73.4', hs: '52%', maps: 'Mirage, Ancient', gear: 'Logitech G Pro X Superlight · 400 DPI · Sens 1.80' },
+        f1ash: { nick: 'f1ash', name: 'Szymon Mazur · Akademia', role: 'AWP', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDAboM6Gxs6OzMRFCKVJ7v3v5EAR6W7nVfMRncDevnHxyI4jiEqkKUl3UylrV49pXmzs1n7OFIwVydsyeNCoH0RAMc_cPAyE_UoXHnipVPz56lm-b84ixPG3Suz7wITPAYhUT_u3n0iwfowaC-Ma-DkEJXMU2QMIbJJpq1psWuGHorGWN5JDU6d3U5v5Xqw13b11eZDesLIuoLPq38v0GMA7P6fafB7c12rs_5116ppF4pgKUZHePI', rating: '1.21', adr: '85.2', hs: '41%', maps: 'Dust2, Mirage', gear: 'ZOWIE EC2-CW · 800 DPI · Sens 1.00 · Zoom 1.0' },
+        k0bra: { nick: 'k0bra', name: 'Dawid Kaczmarek · Akademia', role: 'ENTRY', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCyH2fd_awWX9Jie2bRQ6yjwJa7AFSYRdgsa_rF_t4A6_juj1kFu3YiBgEyI2kSL-PfkEKlKUpnQ525THErK8c_r-KJgt2SbhNyNL1zVEpCMkUTOE6idCnvv2ZTAibfdJJht9Ln1Kx-FJ9RqfJb-umYLsBs4uqb1bM1yFoALNRdAeKoNmkRd-4d1kA-YvBHewyWp4gLpIoohPB7AtL5ZsIevK5C6Taq6zNFagu0pPhCoy9ZVFLEmDM', rating: '1.15', adr: '82.6', hs: '60%', maps: 'Inferno, Anubis', gear: 'Razer DeathAdder V3 Pro · 400 DPI · Sens 2.05' },
+        ryu: { nick: 'ryu', name: 'Igor Pawlak · Akademia', role: 'RIFLER', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA8_K7OKr-g-eujy78jkjbODnfGRPeH5GbZrYV6h0WmZkW2XxJ5kEeZ3MKlJyC5tbERGNxJnlKAiBTLMAELp4K0ZLkMWDgIymwbF1qip6vE9tfKgB9izHbkL-fXUrSSbR_R8stufgYIihFugCxR1q3T1yWnk3Y1_VVCCxKDm6oWtYKP0ILNad-WMVU_L8o1-lBJ1rMdw8bIIIJJLryvfZuLDcLYel0ZdljO6K2fC5vQYxF6nY5D', rating: '1.12', adr: '77.8', hs: '57%', maps: 'Nuke, Ancient', gear: 'VAXEE NP-01S · 400 DPI · Sens 1.95' },
+        m1lo: { nick: 'm1lo', name: 'Filip Grabowski · Akademia', role: 'LURKER', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDcF6SsU6dWZgPt00xsUsy_-R3LR_V5Ln2DhjSfin9WNb519_uOADG5xh9fBwHZ80iolycf3Hg-YQPpetPO93zl8LolZrZ4ahqsl8sWx_W2Q0bVOezRMbMMGFL52Et2DkWzZexq8pGi8Ns_AwTMbRRklslpHGtLSRUSdhOx_OinsqoCKorwr8dMTxJym0RZlQ89x8_SgJ9ZP93TarFNYckyD5Crsh0KBlPoGtL5xOvCPuZBTSA-Sw', rating: '1.10', adr: '75.1', hs: '55%', maps: 'Mirage, Nuke', gear: 'Endgame Gear OP1we · 800 DPI · Sens 0.92' }
+      };
+
+      var modal = document.getElementById('player-modal');
+      var closeBtn = document.getElementById('pm-close');
+      var cards = document.querySelectorAll('[data-player-card]');
+
+      function openPlayer(id) {
+        var p = players[id];
+        if (!p || !modal) return;
+        document.getElementById('pm-nick').textContent = p.nick;
+        document.getElementById('pm-name').textContent = p.name;
+        document.getElementById('pm-role').textContent = p.role;
+        var imgEl = document.getElementById('pm-img');
+        imgEl.src = p.img;
+        imgEl.alt = p.nick + ' — ' + p.role;
+        document.getElementById('pm-rating').textContent = p.rating;
+        document.getElementById('pm-adr').textContent = p.adr;
+        document.getElementById('pm-hs').textContent = p.hs;
+        document.getElementById('pm-maps').textContent = p.maps;
+        document.getElementById('pm-gear').textContent = p.gear;
+        modal.hidden = false;
+      }
+
+      function closeModal() {
+        if (modal) modal.hidden = true;
+      }
+
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].addEventListener('click', function () {
+          openPlayer(this.getAttribute('data-player-card'));
+        });
+        cards[i].addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPlayer(this.getAttribute('data-player-card'));
+          }
+        });
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+    })();
+  </script>
+</body></html>
