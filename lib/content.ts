@@ -1,4 +1,4 @@
-import { db } from './db';
+import { readJson, writeJson } from './store';
 
 export interface Rec {
   id: string;
@@ -6,24 +6,29 @@ export interface Rec {
   [key: string]: unknown;
 }
 
-function toRec(row: { id: unknown; position: unknown; data: unknown }): Rec {
-  return {
-    ...(row.data as Record<string, unknown>),
-    id: String(row.id),
-    position: Number(row.position),
-  };
+/** Cała treść strony: kolekcja -> lista rekordów. */
+type Content = Record<string, Rec[]>;
+
+async function readContent(): Promise<Content> {
+  return readJson<Content>('content', {});
+}
+
+async function writeContent(content: Content): Promise<void> {
+  await writeJson('content', content);
+}
+
+function sortByPosition(items: Rec[]): Rec[] {
+  return [...items].sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
 }
 
 export async function listRecords<T extends object = Rec>(collection: string): Promise<T[]> {
-  const sql = db();
-  const rows = await sql`SELECT id, position, data FROM records WHERE collection = ${collection} ORDER BY position, id`;
-  return rows.map((row) => toRec(row as never) as unknown as T);
+  const content = await readContent();
+  return sortByPosition(content[collection] ?? []) as unknown as T[];
 }
 
 export async function getRecord(collection: string, id: string): Promise<Rec | null> {
-  const sql = db();
-  const rows = await sql`SELECT id, position, data FROM records WHERE collection = ${collection} AND id = ${id}`;
-  return rows[0] ? toRec(rows[0] as never) : null;
+  const content = await readContent();
+  return (content[collection] ?? []).find((rec) => rec.id === id) ?? null;
 }
 
 /** Ustawienia strony (singleton). Zwraca same pola tekstowe. */
@@ -37,22 +42,23 @@ export async function getSettings(): Promise<Record<string, string>> {
 }
 
 export async function saveRecord(collection: string, id: string, position: number, data: Record<string, string>) {
-  const sql = db();
-  await sql`
-    INSERT INTO records (collection, id, position, data, updated_at)
-    VALUES (${collection}, ${id}, ${position}, ${sql.json(data)}, now())
-    ON CONFLICT (collection, id)
-    DO UPDATE SET position = EXCLUDED.position, data = EXCLUDED.data, updated_at = now()
-  `;
+  const content = await readContent();
+  const items = content[collection] ?? [];
+  const rec: Rec = { ...data, id, position };
+  const index = items.findIndex((item) => item.id === id);
+  if (index >= 0) items[index] = rec;
+  else items.push(rec);
+  content[collection] = items;
+  await writeContent(content);
 }
 
 export async function deleteRecord(collection: string, id: string) {
-  const sql = db();
-  await sql`DELETE FROM records WHERE collection = ${collection} AND id = ${id}`;
+  const content = await readContent();
+  content[collection] = (content[collection] ?? []).filter((item) => item.id !== id);
+  await writeContent(content);
 }
 
 export async function countRecords(collection: string): Promise<number> {
-  const sql = db();
-  const rows = await sql`SELECT count(*)::int AS n FROM records WHERE collection = ${collection}`;
-  return Number(rows[0].n);
+  const content = await readContent();
+  return (content[collection] ?? []).length;
 }
