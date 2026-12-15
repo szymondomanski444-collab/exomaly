@@ -86,8 +86,17 @@ export function isValidUsername(value: string): boolean {
   return /^[a-z0-9_-]{2,32}$/.test(value);
 }
 
+/** Przy pierwszym uruchomieniu zakłada konto „sajkowy” z hasłem z OWNER_PASSWORD. */
 async function readUsers(): Promise<StoredUser[]> {
-  return readJson<StoredUser[]>('users', []);
+  const stored = await readJson<StoredUser[] | null>('users', null);
+  if (stored) return stored;
+  const password = process.env.OWNER_PASSWORD;
+  const users: StoredUser[] =
+    password && password.length >= 8
+      ? [{ username: 'sajkowy', password_hash: hashPassword(password), role: 'owner', created: new Date().toISOString().slice(0, 10) }]
+      : [];
+  if (users.length > 0) await writeUsers(users);
+  return users;
 }
 
 async function writeUsers(users: StoredUser[]): Promise<void> {

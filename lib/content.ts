@@ -1,3 +1,4 @@
+import { SEED, SEED_SETTINGS } from '../scripts/seed-data';
 import { readJson, writeJson } from './store';
 
 export interface Rec {
@@ -9,8 +10,22 @@ export interface Rec {
 /** Cała treść strony: kolekcja -> lista rekordów. */
 type Content = Record<string, Rec[]>;
 
+/** Dane startowe — tworzą się same przy pierwszym uruchomieniu, gdy w Blob nic jeszcze nie ma. */
+function buildSeed(): Content {
+  const content: Content = {};
+  for (const [collection, items] of Object.entries(SEED)) {
+    content[collection] = items.map((item, i) => ({ ...item, id: crypto.randomUUID(), position: i }));
+  }
+  content.settings = [{ ...SEED_SETTINGS, id: 'site', position: 0 }];
+  return content;
+}
+
 async function readContent(): Promise<Content> {
-  return readJson<Content>('content', {});
+  const stored = await readJson<Content | null>('content', null);
+  if (stored) return stored;
+  const seeded = buildSeed();
+  await writeContent(seeded);
+  return seeded;
 }
 
 async function writeContent(content: Content): Promise<void> {
