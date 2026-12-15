@@ -317,7 +317,15 @@ export default function SiteClient(d: SiteData) {
                 </button>
               ))}
             </div>
+          </section>
+        )}
 
+        {tab === 'zarzad' && (
+          <section className="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+            <div>
+              <h2 className="font-headline text-headline-lg text-on-surface">Zarząd i sztab</h2>
+              <p className="font-body text-body-md text-on-surface-variant">Osoby odpowiedzialne za rozwój sportowy, operacje i partnerstwa Exomaly.</p>
+            </div>
             <BoardTree members={d.board} />
           </section>
         )}
