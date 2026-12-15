@@ -29,8 +29,8 @@ export async function saveRecordAction(collection: string, id: string, formData:
           throw new Error('Brak BLOB_READ_WRITE_TOKEN — wklej adres zdjęcia zamiast wgrywać plik.');
         }
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const blob = await put(`${collection}/${crypto.randomUUID()}-${safeName}`, file, { access: 'public' });
-        data[field.name] = blob.url;
+        const blob = await put(`media/${collection}/${crypto.randomUUID()}-${safeName}`, file, { access: 'private' });
+        data[field.name] = `/${blob.pathname}`;
         continue;
       }
     }

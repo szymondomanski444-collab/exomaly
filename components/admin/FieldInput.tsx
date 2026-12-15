@@ -42,7 +42,7 @@ export function FieldInput({ field, value, members = [] }: { field: Field; value
   } else if (field.type === 'image') {
     control = (
       <div className="flex flex-col gap-2">
-        <input type="url" {...common} placeholder="https://…" />
+        <input type="text" {...common} placeholder="https://… albo wgraj plik poniżej" />
         {value && (
           <img src={value} alt="" className="h-24 w-auto rounded border-2 border-outline object-cover" />
         )}
