@@ -92,8 +92,28 @@ function BoardNode({ member, childrenOf, nested }: { member: BoardMember; childr
 function BoardTree({ members }: { members: BoardMember[] }) {
   const ids = new Set(members.map((m) => m.id));
   const sorted = [...members].sort((a, b) => a.position - b.position);
-  const roots = sorted.filter((m) => !m.reportsTo || !ids.has(m.reportsTo));
-  const childrenOf = (id: string) => sorted.filter((m) => m.reportsTo === id);
+
+  // Przełożony musi istnieć i nie może tworzyć pętli (A podlega B, B podlega A),
+  // inaczej te osoby nigdy nie trafiłyby na drzewo.
+  const parent = new Map<string, string | null>();
+  for (const m of sorted) {
+    parent.set(m.id, m.reportsTo && ids.has(m.reportsTo) && m.reportsTo !== m.id ? m.reportsTo : null);
+  }
+  for (const m of sorted) {
+    const seen = new Set<string>([m.id]);
+    let up = parent.get(m.id) ?? null;
+    while (up) {
+      if (seen.has(up)) {
+        parent.set(m.id, null);
+        break;
+      }
+      seen.add(up);
+      up = parent.get(up) ?? null;
+    }
+  }
+
+  const roots = sorted.filter((m) => !parent.get(m.id));
+  const childrenOf = (id: string) => sorted.filter((m) => parent.get(m.id) === id);
   return (
     <ul className="flex flex-col items-center gap-gutter-xl w-full">
       {roots.map((root) => (
