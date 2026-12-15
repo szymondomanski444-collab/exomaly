@@ -53,6 +53,8 @@ export interface BoardMember {
   badge: string;
   description: string;
   footer: string;
+  /** id osoby, pod którą podlega ta osoba (pusty = najwyżej w drzewie). */
+  reportsTo: string;
 }
 
 export interface Streamer {

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth';
-import { getRecord } from '@/lib/content';
+import { getRecord, listRecords, type Rec } from '@/lib/content';
 import { COLLECTIONS, isCollection } from '@/lib/schema';
 import { btnCls, cardCls, dangerBtnCls, ghostBtnCls } from '@/lib/ui';
 import { FieldInput } from '@/components/admin/FieldInput';
@@ -31,6 +31,16 @@ export default async function EditRecord({
       current != null ? String(current) : field.type === 'select' ? (field.options?.[0] ?? '') : '';
   }
 
+  const membersByField: Record<string, { value: string; label: string }[]> = {};
+  for (const field of fields) {
+    if (field.type !== 'member' || !field.collection) continue;
+    const refDef = COLLECTIONS[field.collection];
+    const items = await listRecords<Rec>(field.collection);
+    membersByField[field.name] = items
+      .filter((item) => !(field.collection === collection && item.id === id))
+      .map((item) => ({ value: item.id, label: String(item[refDef?.titleField ?? 'id'] || item.id) }));
+  }
+
   const canDelete = !def.singleton && id !== 'new';
 
   return (
@@ -49,7 +59,7 @@ export default async function EditRecord({
 
       <form action={saveRecordAction.bind(null, collection, id)} className={`${cardCls} flex flex-col gap-gutter-md`}>
         {fields.map((field) => (
-          <FieldInput key={field.name} field={field} value={values[field.name]} />
+          <FieldInput key={field.name} field={field} value={values[field.name]} members={membersByField[field.name]} />
         ))}
         <div className="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
           <button type="submit" className={btnCls}>Zapisz</button>
