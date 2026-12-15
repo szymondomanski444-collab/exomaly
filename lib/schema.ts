@@ -2,13 +2,15 @@
  * Definicje treści, które panel admina edytuje. Każda kolekcja ma pola;
  * formularze w panelu generują się z tej listy.
  */
-export type FieldType = 'text' | 'textarea' | 'url' | 'image' | 'select' | 'number';
+export type FieldType = 'text' | 'textarea' | 'url' | 'image' | 'select' | 'number' | 'member';
 
 export interface Field {
   name: string;
   label: string;
   type: FieldType;
   options?: readonly string[];
+  /** Dla typu „member”: z której kolekcji wybieramy rekord. */
+  collection?: string;
   required?: boolean;
   help?: string;
 }
@@ -88,6 +90,7 @@ export const COLLECTIONS: Record<string, CollectionDef> = {
       { name: 'badge', label: 'Etykieta (np. SPORTS)', type: 'text' },
       { name: 'description', label: 'Opis obowiązków', type: 'textarea' },
       { name: 'footer', label: 'Stopka (np. ZAŁOŻYCIEL · WARSZAWA)', type: 'text' },
+      { name: 'reportsTo', label: 'Podlega pod', type: 'member', collection: 'board', help: 'Osoba wyżej w drzewie. Zostaw puste dla osoby na samej górze.' },
       position,
     ],
   },

@@ -1,7 +1,12 @@
 import type { Field } from '@/lib/schema';
 import { inputCls } from '@/lib/ui';
 
-export function FieldInput({ field, value }: { field: Field; value: string }) {
+export interface MemberOption {
+  value: string;
+  label: string;
+}
+
+export function FieldInput({ field, value, members = [] }: { field: Field; value: string; members?: MemberOption[] }) {
   const common = {
     name: field.name,
     id: field.name,
@@ -19,6 +24,17 @@ export function FieldInput({ field, value }: { field: Field; value: string }) {
         {field.options?.map((option) => (
           <option key={option || '_empty'} value={option}>
             {option || '— brak —'}
+          </option>
+        ))}
+      </select>
+    );
+  } else if (field.type === 'member') {
+    control = (
+      <select {...common}>
+        <option value="">— brak (najwyżej) —</option>
+        {members.map((member) => (
+          <option key={member.value} value={member.value}>
+            {member.label}
           </option>
         ))}
       </select>

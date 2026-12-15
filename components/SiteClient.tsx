@@ -46,6 +46,63 @@ const resultCls: Record<string, string> = {
   DRAW: 'bg-secondary text-on-secondary',
 };
 
+function BoardCard({ member }: { member: BoardMember }) {
+  return (
+    <article className={`${card} w-full max-w-sm`}>
+      <div className="flex items-start justify-between gap-gutter-sm">
+        <div>
+          <h3 className="font-headline text-headline-sm text-on-surface">{member.name}</h3>
+          {member.role && <p className="font-mono text-mono-sm text-on-surface-variant mt-1">{member.role}</p>}
+          {member.description && <p className="font-body text-body-md text-on-surface-variant mt-2">{member.description}</p>}
+        </div>
+        {member.badge && <span className="font-mono text-mono-sm text-on-secondary bg-secondary px-2 py-0.5 rounded-sm border-2 border-outline shrink-0">{member.badge}</span>}
+      </div>
+      {member.footer && (
+        <footer className="pt-gutter-sm border-t-2 border-outline">
+          <span className="font-mono text-mono-sm text-on-surface-variant">{member.footer}</span>
+        </footer>
+      )}
+    </article>
+  );
+}
+
+function BoardNode({ member, childrenOf, nested }: { member: BoardMember; childrenOf: (id: string) => BoardMember[]; nested: boolean }) {
+  const kids = childrenOf(member.id);
+  return (
+    <li className="flex flex-col items-center">
+      {nested && <div className="w-0.5 h-6 bg-outline" aria-hidden="true" />}
+      <BoardCard member={member} />
+      {kids.length > 0 && (
+        <ul className="flex flex-wrap justify-center gap-x-gutter-lg w-full">
+          {kids.length > 1 && (
+            <li aria-hidden="true" className="w-full flex justify-center pt-0">
+              <div className="w-3/4 h-0.5 bg-outline" />
+            </li>
+          )}
+          {kids.map((kid) => (
+            <BoardNode key={kid.id} member={kid} childrenOf={childrenOf} nested />
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
+
+/** Drzewo zarządu: osoba bez „Podlega pod” jest na górze, pod nią ludzie, którzy jej podlegają. */
+function BoardTree({ members }: { members: BoardMember[] }) {
+  const ids = new Set(members.map((m) => m.id));
+  const sorted = [...members].sort((a, b) => a.position - b.position);
+  const roots = sorted.filter((m) => !m.reportsTo || !ids.has(m.reportsTo));
+  const childrenOf = (id: string) => sorted.filter((m) => m.reportsTo === id);
+  return (
+    <ul className="flex flex-col items-center gap-gutter-xl w-full">
+      {roots.map((root) => (
+        <BoardNode key={root.id} member={root} childrenOf={childrenOf} nested={false} />
+      ))}
+    </ul>
+  );
+}
+
 export default function SiteClient(d: SiteData) {
   const [tab, setTab] = useState<TabId>('start');
   const [group, setGroup] = useState<'main' | 'academy'>('main');
@@ -241,112 +298,7 @@ export default function SiteClient(d: SiteData) {
               ))}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-              {matches.length === 0 && (
-                <p className="font-body text-body-md text-on-surface-variant">Brak meczów w tym widoku.</p>
-              )}
-              {matches.map((m) => (
-                <article key={m.id} className={`${card} justify-between`}>
-                  <header className="flex items-center justify-between gap-gutter-sm">
-                    {m.status === 'finished' ? (
-                      <span className={`font-mono text-mono-sm px-2.5 py-1 rounded-sm border-2 border-outline tabular-nums ${resultCls[m.result] ?? resultCls.DRAW}`}>
-                        {m.result} {m.score}
-                      </span>
-                    ) : (
-                      <span className="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-tertiary text-on-tertiary border-2 border-outline tabular-nums">{m.datetime}</span>
-                    )}
-                    <span className="font-mono text-mono-sm text-on-surface-variant">{m.format}</span>
-                  </header>
-                  <div className="flex flex-col gap-gutter-xs">
-                    <h3 className="font-headline text-headline-sm text-on-surface">{m.title}</h3>
-                    <p className="font-body text-body-md text-on-surface-variant">{m.description}</p>
-                  </div>
-                  <footer className="pt-gutter-sm border-t-2 border-outline flex items-center justify-between gap-gutter-sm">
-                    <span className="font-mono text-mono-sm text-on-surface-variant">{m.footnote}</span>
-                    {m.streamUrl && (
-                      <a href={m.streamUrl} target="_blank" rel="noopener noreferrer" aria-label="Transmisja">
-                        <span className="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">arrow_forward</span>
-                      </a>
-                    )}
-                  </footer>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {tab === 'o-nas' && (
-          <section className="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-              <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-                <span className="font-mono text-mono-sm text-on-primary bg-primary px-3 py-1 rounded-full border-2 border-outline shadow-comic-sm w-fit uppercase tracking-wider">{s.aboutLabel}</span>
-                <h2 className="font-headline text-headline-lg text-on-surface">{s.aboutTitle}</h2>
-                <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">{s.aboutBody}</p>
-              </div>
-              <div className="lg:col-span-6 grid grid-cols-3 gap-gutter-md items-stretch">
-                {[
-                  ['1', 'bg-primary text-on-primary'],
-                  ['2', 'bg-secondary text-on-secondary'],
-                  ['3', 'bg-tertiary text-on-tertiary'],
-                ].map(([i, cls]) => (
-                  <div key={i} className={`rounded border-2 border-outline shadow-comic p-gutter-lg flex flex-col gap-gutter-xs ${cls}`}>
-                    <span className="font-display text-display-md-mobile md:text-display-md tabular-nums">{s[`stat${i}Value`]}</span>
-                    <span className="font-body text-body-md">{s[`stat${i}Label`]}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {tab === 'partnerzy' && (
-          <section className="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
-            <div className="flex flex-wrap items-center justify-between gap-gutter-md">
-              <div>
-                <h2 className="font-headline text-headline-lg text-on-surface">Partnerzy oficjalni</h2>
-                <p className="font-body text-body-md text-on-surface-variant">Marki wspierające zaplecze sprzętowe, sieciowe i treningowe Exomaly.</p>
-              </div>
-              {s.contactEmail && (
-                <a href={`mailto:${s.contactEmail}`} className="font-label text-label-lg text-on-primary bg-primary px-gutter-lg py-2.5 rounded-full border-2 border-outline shadow-comic-sm hover:bg-secondary">
-                  Zostań partnerem →
-                </a>
-              )}
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-gutter-md items-stretch">
-              {d.partners.map((p) => (
-                <div key={p.id} className="rounded bg-surface-container border-2 border-outline shadow-comic px-gutter-lg py-gutter-xl flex flex-col items-center justify-center gap-gutter-xs">
-                  <span className="font-headline text-headline-sm text-on-surface tracking-wide uppercase text-center">{p.name}</span>
-                  {p.tag && <span className="font-mono text-mono-sm text-on-primary bg-primary px-2 py-0.5 rounded-sm border-2 border-outline text-center">{p.tag}</span>}
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {tab === 'zarzad' && (
-          <section className="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
-            <div>
-              <h2 className="font-headline text-headline-lg text-on-surface">Zarząd i sztab</h2>
-              <p className="font-body text-body-md text-on-surface-variant">Osoby odpowiedzialne za rozwój sportowy, operacje i partnerstwa Exomaly.</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-              {d.board.map((b) => (
-                <article key={b.id} className={`${card} justify-between h-full`}>
-                  <div className="flex items-start justify-between gap-gutter-sm">
-                    <div>
-                      <h3 className="font-headline text-headline-sm text-on-surface">{b.name}</h3>
-                      <p className="font-body text-body-md text-on-surface-variant mt-1">{b.description}</p>
-                    </div>
-                    {b.badge && <span className="font-mono text-mono-sm text-on-secondary bg-secondary px-2 py-0.5 rounded-sm border-2 border-outline shrink-0">{b.badge}</span>}
-                  </div>
-                  {b.footer && (
-                    <footer className="pt-gutter-sm border-t-2 border-outline">
-                      <span className="font-mono text-mono-sm text-on-surface-variant">{b.footer}</span>
-                    </footer>
-                  )}
-                </article>
-              ))}
-            </div>
+            <BoardTree members={d.board} />
           </section>
         )}
 
