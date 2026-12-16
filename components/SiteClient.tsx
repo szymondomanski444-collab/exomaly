@@ -279,6 +279,7 @@ export default function SiteClient(d: SiteData) {
                       onClick={() => setTab('partnerzy')}
                       className="inline-flex items-center gap-2 px-gutter-md py-1.5 rounded-full bg-surface-container border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change"
                     >
+                      {x.image && <img src={x.image} alt="" className="h-6 w-auto max-w-[3rem] object-contain" />}
                       <span>{x.name}</span>
                       {x.tag && <span className="font-mono text-mono-sm text-on-surface-variant">{x.tag}</span>}
                     </button>
