@@ -48,6 +48,24 @@ const resultCls: Record<string, string> = {
   DRAW: 'bg-secondary text-on-secondary',
 };
 
+function PartnerCardBody({ x }: { x: Partner }) {
+  return (
+    <>
+      <div className="aspect-[4/3] bg-surface-container-high border-b-2 border-outline flex items-center justify-center overflow-hidden">
+        {x.image ? (
+          <img src={x.image} alt={x.name} className="w-full h-full object-contain p-gutter-md" />
+        ) : (
+          <span className="font-headline text-headline-sm text-on-surface-variant">{x.name.slice(0, 2)}</span>
+        )}
+      </div>
+      <div className="p-gutter-lg flex flex-col gap-gutter-xs">
+        <h3 className="font-headline text-headline-sm text-on-surface">{x.name}</h3>
+        {x.tag && <p className="font-mono text-mono-sm text-on-surface-variant">{x.tag}</p>}
+      </div>
+    </>
+  );
+}
+
 function BoardCard({ member }: { member: BoardMember }) {
   return (
     <article className={`${card} w-full max-w-sm`}>
@@ -386,18 +404,14 @@ export default function SiteClient(d: SiteData) {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
               {d.partners.map((x) => (
-                <article key={x.id} className="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden">
-                  <div className="aspect-[4/3] bg-surface-container-high border-b-2 border-outline flex items-center justify-center overflow-hidden">
-                    {x.image ? (
-                      <img src={x.image} alt={x.name} className="w-full h-full object-contain p-gutter-md" />
-                    ) : (
-                      <span className="font-headline text-headline-sm text-on-surface-variant">{x.name.slice(0, 2)}</span>
-                    )}
-                  </div>
-                  <div className="p-gutter-lg flex flex-col gap-gutter-xs">
-                    <h3 className="font-headline text-headline-sm text-on-surface">{x.name}</h3>
-                    {x.tag && <p className="font-mono text-mono-sm text-on-surface-variant">{x.tag}</p>}
-                  </div>
+                <article key={x.id} className="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change">
+                  {x.link ? (
+                    <a href={x.link} target="_blank" rel="noopener noreferrer" className="flex flex-col h-full">
+                      <PartnerCardBody x={x} />
+                    </a>
+                  ) : (
+                    <PartnerCardBody x={x} />
+                  )}
                 </article>
               ))}
             </div>
