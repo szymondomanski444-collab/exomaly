@@ -378,6 +378,32 @@ export default function SiteClient(d: SiteData) {
           </section>
         )}
 
+        {tab === 'partnerzy' && (
+          <section className="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+            <div>
+              <h2 className="font-headline text-headline-lg text-on-surface">Nasi partnerzy</h2>
+              <p className="font-body text-body-md text-on-surface-variant">Firmy, które wspierają Exomaly.</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+              {d.partners.map((x) => (
+                <article key={x.id} className="flex flex-col h-full rounded bg-surface-container border-2 border-outline shadow-comic overflow-hidden">
+                  <div className="aspect-[4/3] bg-surface-container-high border-b-2 border-outline flex items-center justify-center overflow-hidden">
+                    {x.image ? (
+                      <img src={x.image} alt={x.name} className="w-full h-full object-contain p-gutter-md" />
+                    ) : (
+                      <span className="font-headline text-headline-sm text-on-surface-variant">{x.name.slice(0, 2)}</span>
+                    )}
+                  </div>
+                  <div className="p-gutter-lg flex flex-col gap-gutter-xs">
+                    <h3 className="font-headline text-headline-sm text-on-surface">{x.name}</h3>
+                    {x.tag && <p className="font-mono text-mono-sm text-on-surface-variant">{x.tag}</p>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
         {tab === 'streamerzy' && (
           <section className="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
             <div>

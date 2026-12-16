@@ -79,6 +79,7 @@ export const COLLECTIONS: Record<string, CollectionDef> = {
     titleField: 'name',
     fields: [
       { name: 'name', label: 'Nazwa partnera', type: 'text', required: true },
+      { name: 'image', label: 'Logo / zdjęcie', type: 'image' },
       { name: 'tag', label: 'Opis w jednej linii (np. PERYFERIA PRO)', type: 'text' },
       position,
     ],

@@ -45,6 +45,7 @@ export interface Partner {
   position: number;
   name: string;
   tag: string;
+  image: string;
 }
 
 export interface BoardMember {
