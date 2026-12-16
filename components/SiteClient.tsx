@@ -59,6 +59,14 @@ const SOCIAL_ICONS: { match: RegExp; slug: string; color: string }[] = [
   { match: /facebook/i, slug: 'facebook', color: '#1877F2' },
 ];
 
+function BrandIcon({ slug, color }: { slug: string; color: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill={color}>
+      <path d={SOCIAL_ICON_PATHS[slug]} />
+    </svg>
+  );
+}
+
 function SocialIcon({ label }: { label: string }) {
   const icon = SOCIAL_ICONS.find((i) => i.match.test(label.trim()));
   if (!icon) return null;
@@ -539,35 +547,47 @@ export default function SiteClient(d: SiteData) {
                   <h3 className="font-display text-display-md-mobile md:text-display-md text-on-surface">{player.nick}</h3>
                   <p className="font-body text-body-lg text-on-surface-variant">{player.name}</p>
                 </div>
-                {d.faceitStats[player.id] && (
-                  <div className="rounded-sm bg-surface-container-low border-2 border-outline p-gutter-sm flex flex-col gap-2">
-                    <span className="font-mono text-mono-sm text-on-surface-variant uppercase">FACEIT · CS2</span>
-                    <div className="grid grid-cols-3 gap-gutter-sm">
-                      {[
-                        ['ELO', d.faceitStats[player.id]?.elo],
-                        ['LEVEL', d.faceitStats[player.id]?.level],
-                        ['MECZE', d.faceitStats[player.id]?.matches],
-                        ['WIN %', d.faceitStats[player.id]?.winRate],
-                        ['K/D', d.faceitStats[player.id]?.kd],
-                        ['HS %', d.faceitStats[player.id]?.hs],
-                      ].map(([label, value]) => (
-                        <div key={label}>
-                          <span className="font-mono text-mono-sm text-on-surface-variant block">{label}</span>
-                          <span className="font-headline text-title-md text-on-surface tabular-nums">{value || '—'}</span>
-                        </div>
-                      ))}
+                {d.faceitStats[player.id] && (() => {
+                  const fs = d.faceitStats[player.id];
+                  return (
+                    <div className="rounded bg-surface-container border-2 border-outline shadow-comic-sm p-gutter-md flex flex-col gap-gutter-md">
+                      <div className="flex items-center justify-between gap-gutter-sm">
+                        <span className="inline-flex items-center gap-2 font-label text-label-md text-on-surface">
+                          <BrandIcon slug="faceit" color="#FF5500" />
+                          FACEIT · CS2
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-on-secondary border-2 border-outline shadow-comic-sm font-mono text-mono-sm uppercase">
+                          LVL <span className="font-headline text-title-md leading-none">{fs?.level || '—'}</span>
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+                        {[
+                          ['ELO', fs?.elo],
+                          ['MECZE', fs?.matches],
+                          ['WIN %', fs?.winRate],
+                          ['K/D', fs?.kd],
+                          ['HS %', fs?.hs],
+                        ].map(([label, value]) => (
+                          <div key={label} className="rounded bg-surface-container-low border-2 border-outline px-gutter-sm py-2 flex flex-col">
+                            <span className="font-mono text-mono-sm text-on-surface-variant">{label}</span>
+                            <span className="font-headline text-title-md text-on-surface tabular-nums">{value || '—'}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  );
+                })()}
                 {(player.steamUrl || player.faceitUrl) && (
                   <div className="flex flex-wrap gap-gutter-sm">
                     {player.steamUrl && (
-                      <a href={player.steamUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface-container-low border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
-                        STEAM
+                      <a href={player.steamUrl} target="_blank" rel="noopener noreferrer" aria-label="Profil Steam" className="inline-flex items-center gap-2 px-gutter-md py-1.5 rounded-full bg-surface-container-low border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
+                        <BrandIcon slug="steam" color="currentColor" />
+                        Steam
                       </a>
                     )}
                     {player.faceitUrl && (
-                      <a href={player.faceitUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface-container-low border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
+                      <a href={player.faceitUrl} target="_blank" rel="noopener noreferrer" aria-label="Profil FACEIT" className="inline-flex items-center gap-2 px-gutter-md py-1.5 rounded-full bg-surface-container-low border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
+                        <BrandIcon slug="faceit" color="#FF5500" />
                         FACEIT
                       </a>
                     )}
