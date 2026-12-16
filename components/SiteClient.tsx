@@ -419,6 +419,7 @@ export default function SiteClient(d: SiteData) {
               ))}
             </div>
 
+            <div className={league === 'starter' ? 'grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start' : 'w-full'}>
             {league === 'starter' && (
               <div className="w-full flex flex-col gap-gutter-lg">
                 {d.starterleague.standings.length === 0 && (
@@ -488,6 +489,7 @@ export default function SiteClient(d: SiteData) {
                 </ul>
               );
             })()}
+            </div>
           </section>
         )}
 
