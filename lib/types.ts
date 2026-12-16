@@ -87,3 +87,26 @@ export interface PrivacySection {
   title: string;
   body: string;
 }
+
+export interface StarterLeagueRow {
+  position: number;
+  team: string;
+  played: number;
+  wins: number;
+  losses: number;
+  points: number;
+}
+
+export interface StarterLeagueMatch {
+  id: string;
+  datetime: string;
+  home: string;
+  away: string;
+  score: string;
+  status: 'upcoming' | 'live' | 'finished';
+}
+
+export interface StarterLeagueData {
+  table: StarterLeagueRow[];
+  matches: StarterLeagueMatch[];
+}

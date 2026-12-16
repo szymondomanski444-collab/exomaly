@@ -1,6 +1,6 @@
 import SiteClient from '@/components/SiteClient';
 import { getSettings, listRecords } from '@/lib/content';
-import type { BoardMember, Match, News, Partner, Player, PrivacySection, Social, Streamer } from '@/lib/types';
+import type { BoardMember, Match, News, Partner, Player, PrivacySection, Social, Streamer, StarterLeagueData } from '@/lib/types';
 import { getFaceitStats, type FaceitStats } from '@/lib/faceit';
 
 export const dynamic = 'force-dynamic';
@@ -30,8 +30,12 @@ export default async function Home() {
     }),
   );
 
+  // Dane StarterLeague: na razie puste, podłączymy API partnera.
+  const starterleague: StarterLeagueData = { table: [], matches: [] };
+
   return (
     <SiteClient
+      starterleague={starterleague}
       faceitStats={faceitStats}
       settings={settings}
       players={players}
