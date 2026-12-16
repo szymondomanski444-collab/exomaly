@@ -98,7 +98,7 @@ function LeagueMatch({ m }: { m: StarterLeagueMatch }) {
   const when = m.status === 'live' ? 'NA ŻYWO' : [m.date, m.time].filter(Boolean).join(' · ') || 'termin do ustalenia';
   const meta = [when, m.division, `BO${m.bestOf}`].filter(Boolean).join(' · ');
   return (
-    <li className={`rounded-lg border-2 border-outline shadow-comic-sm p-gutter-md flex flex-col gap-2 ${highlight ? 'bg-secondary text-on-secondary' : 'bg-surface-container'}`}>
+    <li className={`rounded border-2 border-outline shadow-comic-sm p-gutter-md flex flex-col gap-2 ${highlight ? 'bg-surface-container-high' : 'bg-surface-container'}`}>
       <span className="font-mono text-mono-sm opacity-80 truncate">{meta}</span>
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-sm font-body text-body-md">
         <span className={`min-w-0 ${m.winnerId !== null && m.winnerId === m.team1.id ? 'font-bold' : ''}`}>
