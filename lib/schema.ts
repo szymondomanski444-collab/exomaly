@@ -80,6 +80,7 @@ export const COLLECTIONS: Record<string, CollectionDef> = {
     fields: [
       { name: 'name', label: 'Nazwa partnera', type: 'text', required: true },
       { name: 'image', label: 'Logo / zdjęcie', type: 'image' },
+      { name: 'link', label: 'Strona partnera (link)', type: 'url', help: 'np. https://kronos.pl — kliknięcie w kartę otworzy tę stronę' },
       { name: 'tag', label: 'Opis w jednej linii (np. PERYFERIA PRO)', type: 'text' },
       position,
     ],
