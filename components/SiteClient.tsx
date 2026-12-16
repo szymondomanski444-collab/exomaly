@@ -24,7 +24,6 @@ const TABS = [
   ['start', 'Start'],
   ['sklad', 'Drużyny'],
   ['mecze', 'Rozgrywki'],
-  ['starterleague', 'StarterLeague'],
   ['o-nas', 'O nas'],
   ['partnerzy', 'Partnerzy'],
   ['zarzad', 'Zarząd'],
@@ -396,14 +395,32 @@ export default function SiteClient(d: SiteData) {
           </section>
         )}
 
-        {tab === 'starterleague' && (
+        {tab === 'mecze' && (
           <section className="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
-            <div>
-              <h2 className="font-headline text-headline-lg text-on-surface">StarterLeague</h2>
-              <p className="font-body text-body-md text-on-surface-variant">Tabele dywizji i mecze ligi. Drużyna Exomaly jest wyróżniona.</p>
+            <div className="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h2 className="font-headline text-headline-lg text-on-surface">Harmonogram i wyniki</h2>
+                <p className="font-body text-body-md text-on-surface-variant">Oficjalne spotkania dywizji CS2 w ligach i turniejach.</p>
+              </div>
+              <div className="inline-flex items-center p-1 rounded-full bg-surface-container border-2 border-outline shadow-comic-sm gap-1">
+                {(['upcoming', 'finished'] as const).map((v) => (
+                  <button key={v} type="button" onClick={() => setView(v)} className={`${pill} px-gutter-lg py-2 ${view === v ? pillOn : 'border-transparent text-on-surface-variant'}`}>
+                    {v === 'upcoming' ? 'Nadchodzące' : 'Ostatnie wyniki'}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
-              <div className="flex flex-col gap-gutter-lg">
+
+            <div className="flex flex-wrap items-center gap-gutter-sm">
+              {LEAGUES.map(([id, label]) => (
+                <button key={id} type="button" onClick={() => setLeague(id)} className={`${pill} ${league === id ? pillOn : pillOff}`}>
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {league === 'starter' && (
+              <div className="w-full flex flex-col gap-gutter-lg">
                 {d.starterleague.standings.length === 0 && (
                   <article className={card}>
                     <h3 className="font-headline text-headline-sm text-on-surface">Tabela</h3>
@@ -444,45 +461,7 @@ export default function SiteClient(d: SiteData) {
                   </article>
                 ))}
               </div>
-              <article className={card}>
-                <h3 className="font-headline text-headline-sm text-on-surface">Mecze</h3>
-                {d.starterleague.matches.length === 0 ? (
-                  <p className="font-body text-body-md text-on-surface-variant">Mecze pojawią się wkrótce.</p>
-                ) : (
-                  <ul className="flex flex-col gap-gutter-sm">
-                    {d.starterleague.matches.map((m) => (
-                      <LeagueMatch key={`${m.status}-${m.id}`} m={m} />
-                    ))}
-                  </ul>
-                )}
-              </article>
-            </div>
-          </section>
-        )}
-
-        {tab === 'mecze' && (
-          <section className="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
-            <div className="flex flex-wrap items-center justify-between gap-gutter-md">
-              <div>
-                <h2 className="font-headline text-headline-lg text-on-surface">Harmonogram i wyniki</h2>
-                <p className="font-body text-body-md text-on-surface-variant">Oficjalne spotkania dywizji CS2 w ligach i turniejach.</p>
-              </div>
-              <div className="inline-flex items-center p-1 rounded-full bg-surface-container border-2 border-outline shadow-comic-sm gap-1">
-                {(['upcoming', 'finished'] as const).map((v) => (
-                  <button key={v} type="button" onClick={() => setView(v)} className={`${pill} px-gutter-lg py-2 ${view === v ? pillOn : 'border-transparent text-on-surface-variant'}`}>
-                    {v === 'upcoming' ? 'Nadchodzące' : 'Ostatnie wyniki'}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-gutter-sm">
-              {LEAGUES.map(([id, label]) => (
-                <button key={id} type="button" onClick={() => setLeague(id)} className={`${pill} ${league === id ? pillOn : pillOff}`}>
-                  {label}
-                </button>
-              ))}
-            </div>
+            )}
 
             {(() => {
               const showPanel = league !== 'starter';
