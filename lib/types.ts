@@ -88,25 +88,41 @@ export interface PrivacySection {
   body: string;
 }
 
+export interface StarterLeagueTeam {
+  id: number;
+  name: string;
+  logo: string;
+}
+
 export interface StarterLeagueRow {
-  position: number;
-  team: string;
+  rank: number;
+  team: StarterLeagueTeam;
   played: number;
   wins: number;
   losses: number;
+  diff: number;
   points: number;
 }
 
+export interface StarterLeagueStanding {
+  division: string;
+  rows: StarterLeagueRow[];
+}
+
 export interface StarterLeagueMatch {
-  id: string;
-  datetime: string;
-  home: string;
-  away: string;
+  id: number;
+  division: string;
+  date: string;
+  time: string;
+  bestOf: number;
+  team1: StarterLeagueTeam;
+  team2: StarterLeagueTeam;
   score: string;
-  status: 'upcoming' | 'live' | 'finished';
+  winnerId: number | null;
+  status: 'live' | 'upcoming' | 'finished';
 }
 
 export interface StarterLeagueData {
-  table: StarterLeagueRow[];
+  standings: StarterLeagueStanding[];
   matches: StarterLeagueMatch[];
 }
