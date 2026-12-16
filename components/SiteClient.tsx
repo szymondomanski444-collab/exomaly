@@ -483,6 +483,32 @@ export default function SiteClient(d: SiteData) {
                 </button>
               ))}
             </div>
+
+            {(() => {
+              const showPanel = league !== 'starter';
+              const showApi = league === 'all' || league === 'starter';
+              const apiMatches = d.starterleague.matches.filter((m) => (view === 'upcoming' ? m.status !== 'finished' : m.status === 'finished'));
+              const panelList = showPanel ? matches : [];
+              const apiList = showApi ? apiMatches : [];
+              if (panelList.length === 0 && apiList.length === 0) {
+                return <p className="font-body text-body-md text-on-surface-variant">Brak meczów w tej kategorii.</p>;
+              }
+              return (
+                <ul className="flex flex-col gap-gutter-sm">
+                  {panelList.map((m) => (
+                    <li key={m.id} className="rounded bg-surface-container border-2 border-outline shadow-comic-sm p-gutter-md flex flex-col gap-1">
+                      <span className="font-mono text-mono-sm text-on-surface-variant">{m.datetime} · {m.format}</span>
+                      <span className="font-headline text-headline-sm text-on-surface">{m.title}</span>
+                      {m.description && <span className="font-body text-body-md text-on-surface-variant">{m.description}</span>}
+                      {m.score && <span className="font-mono text-mono-sm text-on-surface tabular-nums">{m.score}</span>}
+                    </li>
+                  ))}
+                  {apiList.map((m) => (
+                    <LeagueMatch key={`api-${m.status}-${m.id}`} m={m} />
+                  ))}
+                </ul>
+              );
+            })()}
           </section>
         )}
 
