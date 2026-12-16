@@ -6,6 +6,7 @@ import { put } from '@vercel/blob';
 import { checkLogin, createUser, deleteUser, endSession, isValidUsername, requireOwner, requireSession, setPassword, startSession, userExists, type Role } from '@/lib/auth';
 import { deleteRecord, getSettings, saveRecord } from '@/lib/content';
 import { COLLECTIONS, isCollection } from '@/lib/schema';
+import { findFaceitProfile, steamId64FromUrl } from '@/lib/faceit';
 
 function requireCollection(collection: string) {
   if (!isCollection(collection)) throw new Error('Nieznana kolekcja');
@@ -41,6 +42,15 @@ export async function saveRecordAction(collection: string, id: string, formData:
   }
 
   const position = Number(formData.get('position') ?? 0);
+  // Zawodnik z linkiem Steam, bez linku FACEIT: spróbuj znaleźć konto FACEIT automatycznie.
+  if (collection === 'players' && data.steamUrl && !data.faceitUrl) {
+    const steamId = steamId64FromUrl(data.steamUrl);
+    if (steamId) {
+      const faceit = await findFaceitProfile(steamId);
+      if (faceit) data.faceitUrl = faceit;
+    }
+  }
+
   await saveRecord(collection, id === 'new' ? crypto.randomUUID() : id, Number.isFinite(position) ? position : 0, data);
 
   revalidatePath('/');
