@@ -250,6 +250,32 @@ export default function SiteClient(d: SiteData) {
                 </div>
               </div>
             )}
+            {d.players.some((p) => p.group === 'main') && (
+              <div className="w-full mt-gutter-xl flex flex-col items-center gap-gutter-md">
+                <span className="font-mono text-mono-sm text-on-surface-variant uppercase tracking-widest">Skład główny</span>
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm w-full">
+                  {d.players
+                    .filter((p) => p.group === 'main')
+                    .sort((a, b) => a.position - b.position)
+                    .map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setTab('sklad')}
+                        className="flex flex-col rounded bg-surface-container border-2 border-outline shadow-comic-sm overflow-hidden hover:-translate-y-1 transition-transform duration-150"
+                      >
+                        <div className="aspect-[3/4] bg-surface-container-low overflow-hidden">
+                          {p.image && <img src={p.image} alt={p.nick} className="w-full h-full object-cover object-top grayscale contrast-125" />}
+                        </div>
+                        <div className="px-2 py-2 text-left">
+                          <span className="font-headline text-headline-sm text-on-surface block">{p.nick}</span>
+                          <span className="font-mono text-mono-sm text-on-surface-variant">{p.role}</span>
+                        </div>
+                      </button>
+                    ))}
+                </div>
+              </div>
+            )}
           </section>
         )}
 
