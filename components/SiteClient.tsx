@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { BoardMember, Match, News, Partner, Player, PrivacySection, Social, Streamer } from '@/lib/types';
 import type { FaceitStats } from '@/lib/faceit';
+import { SOCIAL_ICON_PATHS } from '@/lib/social-icons';
 
 export interface SiteData {
   settings: Record<string, string>;
@@ -47,6 +48,26 @@ const resultCls: Record<string, string> = {
   LOSS: 'bg-error text-on-error',
   DRAW: 'bg-secondary text-on-secondary',
 };
+
+const SOCIAL_ICONS: { match: RegExp; slug: string; color: string }[] = [
+  { match: /^(x|x \/ twitter|twitter)$/i, slug: 'x', color: 'currentColor' },
+  { match: /instagram/i, slug: 'instagram', color: '#E4405F' },
+  { match: /tiktok/i, slug: 'tiktok', color: 'currentColor' },
+  { match: /youtube/i, slug: 'youtube', color: '#FF0000' },
+  { match: /discord/i, slug: 'discord', color: '#5865F2' },
+  { match: /twitch/i, slug: 'twitch', color: '#9146FF' },
+  { match: /facebook/i, slug: 'facebook', color: '#1877F2' },
+];
+
+function SocialIcon({ label }: { label: string }) {
+  const icon = SOCIAL_ICONS.find((i) => i.match.test(label.trim()));
+  if (!icon) return null;
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill={icon.color}>
+      <path d={SOCIAL_ICON_PATHS[icon.slug]} />
+    </svg>
+  );
+}
 
 function PartnerCardBody({ x }: { x: Partner }) {
   return (
@@ -261,8 +282,9 @@ export default function SiteClient(d: SiteData) {
                 <span className="font-mono text-mono-sm text-on-surface-variant uppercase tracking-widest">SOCIAL MEDIA</span>
                 <div className="flex flex-wrap items-center justify-center gap-gutter-sm">
                   {d.socials.map((x) => (
-                    <a key={x.id} href={x.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface-container border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
-                      {x.label}
+                    <a key={x.id} href={x.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-gutter-md py-1.5 rounded-full bg-surface-container border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
+                      <SocialIcon label={x.label} />
+                      <span>{x.label}</span>
                     </a>
                   ))}
                 </div>
