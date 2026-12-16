@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import type { BoardMember, Match, News, Partner, Player, PrivacySection, Social, Streamer } from '@/lib/types';
+import type { FaceitStats } from '@/lib/faceit';
 
 export interface SiteData {
   settings: Record<string, string>;
   players: Player[];
+  faceitStats: Record<string, FaceitStats | null>;
   matches: Match[];
   featured: Match | null;
   news: News[];
@@ -468,6 +470,26 @@ export default function SiteClient(d: SiteData) {
                     <span className="font-mono text-mono-sm text-on-surface">{player.maps || '—'}</span>
                   </div>
                 </div>
+                {d.faceitStats[player.id] && (
+                  <div className="rounded-sm bg-surface-container-low border-2 border-outline p-gutter-sm flex flex-col gap-2">
+                    <span className="font-mono text-mono-sm text-on-surface-variant uppercase">FACEIT · CS2</span>
+                    <div className="grid grid-cols-3 gap-gutter-sm">
+                      {[
+                        ['ELO', d.faceitStats[player.id]?.elo],
+                        ['LEVEL', d.faceitStats[player.id]?.level],
+                        ['MECZE', d.faceitStats[player.id]?.matches],
+                        ['WIN %', d.faceitStats[player.id]?.winRate],
+                        ['K/D', d.faceitStats[player.id]?.kd],
+                        ['HS %', d.faceitStats[player.id]?.hs],
+                      ].map(([label, value]) => (
+                        <div key={label}>
+                          <span className="font-mono text-mono-sm text-on-surface-variant block">{label}</span>
+                          <span className="font-headline text-title-md text-on-surface tabular-nums">{value || '—'}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 {(player.steamUrl || player.faceitUrl) && (
                   <div className="flex flex-wrap gap-gutter-sm">
                     {player.steamUrl && (

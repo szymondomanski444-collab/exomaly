@@ -1,6 +1,7 @@
 import SiteClient from '@/components/SiteClient';
 import { getSettings, listRecords } from '@/lib/content';
 import type { BoardMember, Match, News, Partner, Player, PrivacySection, Social, Streamer } from '@/lib/types';
+import { getFaceitStats, type FaceitStats } from '@/lib/faceit';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,8 +23,16 @@ export default async function Home() {
     matches.find((m) => m.status === 'finished') ??
     null;
 
+  const faceitStats: Record<string, FaceitStats | null> = {};
+  await Promise.all(
+    players.map(async (player) => {
+      faceitStats[player.id] = player.faceitUrl ? await getFaceitStats(player.faceitUrl) : null;
+    }),
+  );
+
   return (
     <SiteClient
+      faceitStats={faceitStats}
       settings={settings}
       players={players}
       matches={matches}

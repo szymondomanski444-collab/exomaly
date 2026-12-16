@@ -26,3 +26,60 @@ export async function findFaceitProfile(steamId64: string): Promise<string | nul
     return null;
   }
 }
+
+export interface FaceitStats {
+  elo: string;
+  level: string;
+  matches: string;
+  winRate: string;
+  kd: string;
+  hs: string;
+}
+
+/** Wyciąga nick z linku typu faceit.com/pl/players/nick. */
+function nicknameFromUrl(url: string): string | null {
+  const match = url.match(/faceit\.com\/(?:[a-z]{2}\/)?players\/([^/?#]+)/i);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+async function faceitGet<T>(path: string): Promise<T | null> {
+  const key = process.env.FACEIT_API_KEY;
+  if (!key) return null;
+  try {
+    const res = await fetch(`${BASE}${path}`, {
+      headers: { Authorization: `Bearer ${key}` },
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
+/** Statystyki CS2 z FACEIT dla linku do profilu. Null, gdy brak klucza albo danych. */
+export async function getFaceitStats(faceitUrl: string): Promise<FaceitStats | null> {
+  const nickname = nicknameFromUrl(faceitUrl);
+  if (!nickname) return null;
+
+  const player = await faceitGet<{ player_id?: string; games?: { cs2?: { faceit_elo?: number; skill_level?: number } } }>(
+    `/players?nickname=${encodeURIComponent(nickname)}&game=cs2`,
+  );
+  if (!player?.player_id) return null;
+
+  const stats = await faceitGet<{ lifetime?: Record<string, string | number> }>(
+    `/players/${player.player_id}/stats/cs2`,
+  );
+  const lifetime = stats?.lifetime ?? {};
+  const pick = (key: string) => (lifetime[key] != null && lifetime[key] !== '' ? String(lifetime[key]) : '');
+  const cs2 = player.games?.cs2;
+
+  return {
+    elo: cs2?.faceit_elo != null ? String(cs2.faceit_elo) : '',
+    level: cs2?.skill_level != null ? String(cs2.skill_level) : '',
+    matches: pick('Matches'),
+    winRate: pick('Win Rate %') ? `${pick('Win Rate %')}%` : '',
+    kd: pick('Average K/D Ratio'),
+    hs: pick('Average Headshots %') ? `${pick('Average Headshots %')}%` : '',
+  };
+}
