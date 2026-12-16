@@ -40,6 +40,8 @@ export const COLLECTIONS: Record<string, CollectionDef> = {
       { name: 'hs', label: 'HS%', type: 'text' },
       { name: 'maps', label: 'Ulubione mapy', type: 'text' },
       { name: 'gear', label: 'Sprzęt i ustawienia', type: 'text' },
+      { name: 'steamUrl', label: 'Link do Steam (profil)', type: 'url', help: 'np. https://steamcommunity.com/id/nick' },
+      { name: 'faceitUrl', label: 'Link do FACEIT (profil)', type: 'url', help: 'np. https://www.faceit.com/pl/players/nick' },
       position,
     ],
   },

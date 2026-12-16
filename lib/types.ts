@@ -11,6 +11,8 @@ export interface Player {
   hs: string;
   maps: string;
   gear: string;
+  steamUrl: string;
+  faceitUrl: string;
 }
 
 export interface Match {
