@@ -85,7 +85,9 @@ export async function getStarterLeagueData(): Promise<StarterLeagueData> {
   if (!standings && !live && !upcoming && !history) return EMPTY;
 
   return {
-    standings: (standings?.divisions ?? []).map((d) => ({
+    standings: (standings?.divisions ?? [])
+      .filter((d) => d.table.some((r) => /exomaly/i.test(r.team.name)))
+      .map((d) => ({
       division: d.division,
       rows: d.table.map((r) => ({
         rank: r.rank,
