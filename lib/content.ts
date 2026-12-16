@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { SEED, SEED_SETTINGS } from '../scripts/seed-data';
 import { readJson, writeJson } from './store';
 
@@ -20,7 +21,10 @@ function buildSeed(): Content {
   return content;
 }
 
-async function readContent(): Promise<Content> {
+// Cache na czas jednego żądania: strona czyta wiele kolekcji, a każde czytanie to operacja na Blob.
+const readContent = cache(readContentUncached);
+
+async function readContentUncached(): Promise<Content> {
   const stored = await readJson<Content | null>('content', null);
   if (stored) return stored;
   const seeded = buildSeed();
