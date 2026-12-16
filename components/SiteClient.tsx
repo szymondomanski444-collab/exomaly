@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { BoardMember, Match, News, Partner, Player, PrivacySection, Social, Streamer } from '@/lib/types';
+import type { BoardMember, Match, News, Partner, Player, PrivacySection, Social, Streamer, StarterLeagueData } from '@/lib/types';
 import type { FaceitStats } from '@/lib/faceit';
 import { SOCIAL_ICON_PATHS } from '@/lib/social-icons';
 
@@ -9,6 +9,7 @@ export interface SiteData {
   settings: Record<string, string>;
   players: Player[];
   faceitStats: Record<string, FaceitStats | null>;
+  starterleague: StarterLeagueData;
   matches: Match[];
   featured: Match | null;
   news: News[];
@@ -23,6 +24,7 @@ const TABS = [
   ['start', 'Start'],
   ['sklad', 'Drużyny'],
   ['mecze', 'Rozgrywki'],
+  ['starterleague', 'StarterLeague'],
   ['o-nas', 'O nas'],
   ['partnerzy', 'Partnerzy'],
   ['zarzad', 'Zarząd'],
@@ -363,6 +365,65 @@ export default function SiteClient(d: SiteData) {
                   </div>
                 </button>
               ))}
+            </div>
+          </section>
+        )}
+
+        {tab === 'starterleague' && (
+          <section className="w-full max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+            <div>
+              <h2 className="font-headline text-headline-lg text-on-surface">StarterLeague</h2>
+              <p className="font-body text-body-md text-on-surface-variant">Tabela ligi i mecze Exomaly.</p>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
+              <article className={card}>
+                <h3 className="font-headline text-headline-sm text-on-surface">Tabela</h3>
+                {d.starterleague.table.length === 0 ? (
+                  <p className="font-body text-body-md text-on-surface-variant">Tabela pojawi się wkrótce.</p>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left font-mono text-mono-sm text-on-surface">
+                      <thead>
+                        <tr className="text-on-surface-variant">
+                          <th className="py-2 pr-2">#</th>
+                          <th className="py-2 pr-2">Drużyna</th>
+                          <th className="py-2 pr-2 text-right">M</th>
+                          <th className="py-2 pr-2 text-right">W</th>
+                          <th className="py-2 pr-2 text-right">P</th>
+                          <th className="py-2 text-right">Pkt</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {d.starterleague.table.map((r) => (
+                          <tr key={`${r.position}-${r.team}`} className="border-t-2 border-outline">
+                            <td className="py-2 pr-2">{r.position}</td>
+                            <td className="py-2 pr-2">{r.team}</td>
+                            <td className="py-2 pr-2 text-right">{r.played}</td>
+                            <td className="py-2 pr-2 text-right">{r.wins}</td>
+                            <td className="py-2 pr-2 text-right">{r.losses}</td>
+                            <td className="py-2 text-right">{r.points}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </article>
+              <article className={card}>
+                <h3 className="font-headline text-headline-sm text-on-surface">Mecze</h3>
+                {d.starterleague.matches.length === 0 ? (
+                  <p className="font-body text-body-md text-on-surface-variant">Mecze pojawią się wkrótce.</p>
+                ) : (
+                  <ul className="flex flex-col gap-gutter-sm">
+                    {d.starterleague.matches.map((m) => (
+                      <li key={m.id} className="rounded bg-surface-container-low border-2 border-outline p-gutter-sm flex flex-col gap-1">
+                        <span className="font-mono text-mono-sm text-on-surface-variant">{m.datetime} · {m.status === 'live' ? 'NA ŻYWO' : m.status === 'finished' ? 'ZAKOŃCZONY' : 'NADCHODZĄCY'}</span>
+                        <span className="font-body text-body-md text-on-surface">{m.home} {m.score || 'vs'} {m.away}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
             </div>
           </section>
         )}
