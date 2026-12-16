@@ -94,23 +94,16 @@ function TeamMini({ team, reverse = false }: { team: StarterLeagueTeam; reverse?
 }
 
 function LeagueMatch({ m }: { m: StarterLeagueMatch }) {
-  const highlight = isExomaly(m.team1.name) || isExomaly(m.team2.name);
   const when = m.status === 'live' ? 'NA ŻYWO' : [m.date, m.time].filter(Boolean).join(' · ') || 'termin do ustalenia';
-  const meta = [when, m.division, `BO${m.bestOf}`].filter(Boolean).join(' · ');
+  const meta = [when, `BO${m.bestOf}`].filter(Boolean).join(' · ');
   return (
-    <li className="rounded border-2 border-outline shadow-comic-sm p-gutter-md flex flex-col gap-2 bg-surface-container">
-      <span className="font-mono text-mono-sm opacity-80 truncate">{meta}</span>
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-sm font-body text-body-md">
-        <span className={`min-w-0 ${m.winnerId !== null && m.winnerId === m.team1.id ? 'font-bold' : ''}`}>
-          <TeamMini team={m.team1} />
-        </span>
-        <span className="font-headline text-title-md px-3 py-0.5 rounded-full border-2 border-outline bg-surface-container-high text-on-surface tabular-nums whitespace-nowrap">
-          {m.score || 'VS'}
-        </span>
-        <span className={`min-w-0 flex justify-end ${m.winnerId !== null && m.winnerId === m.team2.id ? 'font-bold' : ''}`}>
-          <TeamMini team={m.team2} reverse />
-        </span>
-      </div>
+    <li className="rounded border-2 border-outline shadow-comic-sm p-gutter-md flex flex-col gap-1 bg-surface-container">
+      <span className="font-mono text-mono-sm text-on-surface-variant">{meta}</span>
+      <span className="font-headline text-headline-sm text-on-surface">
+        {m.team1.name} vs {m.team2.name}
+      </span>
+      <span className="font-body text-body-md text-on-surface-variant">{m.division}</span>
+      {m.score && <span className="font-mono text-mono-sm text-on-surface tabular-nums">{m.score}</span>}
     </li>
   );
 }
