@@ -454,22 +454,6 @@ export default function SiteClient(d: SiteData) {
                   <h3 className="font-display text-display-md-mobile md:text-display-md text-on-surface">{player.nick}</h3>
                   <p className="font-body text-body-lg text-on-surface-variant">{player.name}</p>
                 </div>
-                <div className="grid grid-cols-2 gap-gutter-sm">
-                  {[
-                    ['RATING', player.rating],
-                    ['ADR', player.adr],
-                    ['HS%', player.hs],
-                  ].map(([label, value]) => (
-                    <div key={label} className="rounded-sm bg-surface-container-low border-2 border-outline p-gutter-sm">
-                      <span className="font-mono text-mono-sm text-on-surface-variant block">{label}</span>
-                      <span className="font-headline text-headline-sm text-on-surface tabular-nums">{value || '—'}</span>
-                    </div>
-                  ))}
-                  <div className="rounded-sm bg-surface-container-low border-2 border-outline p-gutter-sm">
-                    <span className="font-mono text-mono-sm text-on-surface-variant block">ULUBIONE MAPY</span>
-                    <span className="font-mono text-mono-sm text-on-surface">{player.maps || '—'}</span>
-                  </div>
-                </div>
                 {d.faceitStats[player.id] && (
                   <div className="rounded-sm bg-surface-container-low border-2 border-outline p-gutter-sm flex flex-col gap-2">
                     <span className="font-mono text-mono-sm text-on-surface-variant uppercase">FACEIT · CS2</span>
