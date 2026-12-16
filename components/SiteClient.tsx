@@ -468,6 +468,20 @@ export default function SiteClient(d: SiteData) {
                     <span className="font-mono text-mono-sm text-on-surface">{player.maps || '—'}</span>
                   </div>
                 </div>
+                {(player.steamUrl || player.faceitUrl) && (
+                  <div className="flex flex-wrap gap-gutter-sm">
+                    {player.steamUrl && (
+                      <a href={player.steamUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface-container-low border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
+                        STEAM
+                      </a>
+                    )}
+                    {player.faceitUrl && (
+                      <a href={player.faceitUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-surface-container-low border-2 border-outline shadow-comic-sm font-label text-label-md text-on-surface hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 transition-all duration-state-change ease-state-change">
+                        FACEIT
+                      </a>
+                    )}
+                  </div>
+                )}
                 {player.gear && (
                   <div className="pt-gutter-sm border-t-2 border-outline flex flex-col gap-1">
                     <span className="font-mono text-mono-sm text-on-surface-variant uppercase">Sprzęt i ustawienia</span>
