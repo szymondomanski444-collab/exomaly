@@ -54,6 +54,10 @@ async function slGet<T>(path: string, revalidate: number): Promise<T | null> {
   }
 }
 
+function isExomalyMatch(m: ApiMatch): boolean {
+  return /exomaly/i.test(m.team1.name) || /exomaly/i.test(m.team2.name);
+}
+
 function toTeam(t: ApiTeam): StarterLeagueTeam {
   return { id: t.id, name: t.name, logo: t.logo ?? '' };
 }
@@ -100,9 +104,9 @@ export async function getStarterLeagueData(): Promise<StarterLeagueData> {
       })),
     })),
     matches: [
-      ...(live?.items ?? []).map((m) => toMatch(m, 'live')),
-      ...(upcoming?.items ?? []).map((m) => toMatch(m, 'upcoming')),
-      ...(history?.items ?? []).map((m) => toMatch(m, 'finished')),
+      ...(live?.items ?? []).filter(isExomalyMatch).map((m) => toMatch(m, 'live')),
+      ...(upcoming?.items ?? []).filter(isExomalyMatch).map((m) => toMatch(m, 'upcoming')),
+      ...(history?.items ?? []).filter(isExomalyMatch).map((m) => toMatch(m, 'finished')),
     ],
   };
 }
