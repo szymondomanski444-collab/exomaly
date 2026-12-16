@@ -95,7 +95,6 @@ async function readUsers(): Promise<StoredUser[]> {
     password && password.length >= 8
       ? [{ username: 'sajkowy', password_hash: hashPassword(password), role: 'owner', created: new Date().toISOString().slice(0, 10) }]
       : [];
-  if (users.length > 0) await writeUsers(users);
   return users;
 }
 

@@ -27,9 +27,7 @@ const readContent = cache(readContentUncached);
 async function readContentUncached(): Promise<Content> {
   const stored = await readJson<Content | null>('content', null);
   if (stored) return stored;
-  const seeded = buildSeed();
-  await writeContent(seeded);
-  return seeded;
+  return buildSeed();
 }
 
 async function writeContent(content: Content): Promise<void> {
