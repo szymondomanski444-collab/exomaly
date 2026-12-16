@@ -78,15 +78,35 @@ function toMatch(m: ApiMatch, status: StarterLeagueMatch['status']): StarterLeag
   };
 }
 
+interface ApiPage {
+  items: ApiMatch[];
+  pagination?: { totalPages?: number };
+}
+
+const MAX_PAGES = 15;
+
+// Pobiera kolejne strony listy meczów (cała liga ma wiele stron, a Exomaly bywa dalej).
+async function slGetAllPages(path: string, revalidate: number): Promise<ApiMatch[]> {
+  const first = await slGet<ApiPage>(`${path}?page=1`, revalidate);
+  if (!first) return [];
+  const total = Math.min(first.pagination?.totalPages ?? 1, MAX_PAGES);
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(0, total - 1) }, (_, i) =>
+      slGet<ApiPage>(`${path}?page=${i + 2}`, revalidate),
+    ),
+  );
+  return [first, ...rest].flatMap((p) => p?.items ?? []);
+}
+
 export async function getStarterLeagueData(): Promise<StarterLeagueData> {
   const [standings, live, upcoming, history] = await Promise.all([
     slGet<ApiStandings>('/standings', 300),
     slGet<{ items: ApiMatch[] }>('/matches/live', 15),
-    slGet<{ items: ApiMatch[] }>('/matches/upcoming?page=1', 120),
-    slGet<{ items: ApiMatch[] }>('/matches/history?page=1', 300),
+    slGetAllPages('/matches/upcoming', 120),
+    slGetAllPages('/matches/history', 300),
   ]);
 
-  if (!standings && !live && !upcoming && !history) return EMPTY;
+  if (!standings && !live && !upcoming.length && !history.length) return EMPTY;
 
   return {
     standings: (standings?.divisions ?? [])
@@ -105,8 +125,8 @@ export async function getStarterLeagueData(): Promise<StarterLeagueData> {
     })),
     matches: [
       ...(live?.items ?? []).filter(isExomalyMatch).map((m) => toMatch(m, 'live')),
-      ...(upcoming?.items ?? []).filter(isExomalyMatch).map((m) => toMatch(m, 'upcoming')),
-      ...(history?.items ?? []).filter(isExomalyMatch).map((m) => toMatch(m, 'finished')),
+      ...upcoming.filter(isExomalyMatch).map((m) => toMatch(m, 'upcoming')),
+      ...history.filter(isExomalyMatch).map((m) => toMatch(m, 'finished')),
     ],
   };
 }
