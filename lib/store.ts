@@ -17,13 +17,34 @@ export interface StoredUser {
  * Po zapisie nowe dane są od razu widoczne w tej instancji, a w pozostałych po wdrożeniu.
  */
 const BUNDLED: Record<string, unknown> = { content, users };
-const overrides = new Map<string, unknown>();
 
 const REPO = process.env.GITHUB_REPO ?? 'szymondomanski444-collab/exomaly';
 const BRANCH = process.env.GITHUB_BRANCH ?? 'main';
 
+/**
+ * Odczyt zawsze z repo (GitHub), żeby zmiany z panelu były widoczne od razu na każdej instancji.
+ * Gdy GitHub nie odpowie, wraca do wersji wbudowanej w build.
+ */
 export async function readJson<T>(name: string, fallback: T): Promise<T> {
-  if (overrides.has(name)) return overrides.get(name) as T;
+  const token = process.env.GITHUB_TOKEN;
+  if (token) {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${REPO}/contents/data/${name}.json?ref=${BRANCH}`, {
+        cache: 'no-store',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github.raw',
+          'X-GitHub-Api-Version': '2022-11-28',
+        },
+      });
+      if (res.ok) {
+        const value = JSON.parse(await res.text()) as T | null;
+        return (value ?? fallback) as T;
+      }
+    } catch {
+      // spadamy do wersji wbudowanej poniżej
+    }
+  }
   const value = BUNDLED[name];
   return (value ?? fallback) as T;
 }
@@ -61,7 +82,6 @@ export async function commitFile(path: string, body: Buffer | string, message: s
 
 export async function writeJson(name: string, data: unknown): Promise<void> {
   await commitFile(`data/${name}.json`, JSON.stringify(data, null, 2), `panel: zapis ${name}`);
-  overrides.set(name, data);
 }
 
 /** Zapisuje zdjęcie w public/media i zwraca adres do użycia w stronie. */
