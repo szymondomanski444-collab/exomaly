@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { put } from '@vercel/blob';
+import { saveImage } from '@/lib/store';
 import { checkLogin, createUser, deleteUser, endSession, isValidUsername, requireOwner, requireSession, setPassword, startSession, userExists, type Role } from '@/lib/auth';
 import { deleteRecord, getSettings, saveRecord } from '@/lib/content';
 import { COLLECTIONS, isCollection } from '@/lib/schema';
@@ -26,12 +26,10 @@ export async function saveRecordAction(collection: string, id: string, formData:
     if (field.type === 'image') {
       const file = formData.get(`${field.name}__file`);
       if (file instanceof File && file.size > 0) {
-        if (!process.env.BLOB_READ_WRITE_TOKEN) {
-          throw new Error('Brak BLOB_READ_WRITE_TOKEN — wklej adres zdjęcia zamiast wgrywać plik.');
-        }
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const blob = await put(`media/${collection}/${crypto.randomUUID()}-${safeName}`, file, { access: 'private' });
-        data[field.name] = `/${blob.pathname}`;
+        const ext = safeName.includes('.') ? '' : '.bin';
+        const filename = `${collection}-${crypto.randomUUID()}-${safeName}${ext}`;
+        data[field.name] = await saveImage(filename, Buffer.from(await file.arrayBuffer()));
         continue;
       }
     }
