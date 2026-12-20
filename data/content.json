@@ -1,18 +1,18 @@
 {
   "players": [
     {
-      "nick": "sNiper",
-      "name": "Jakub Wiśniewski",
+      "nick": "m4t1",
+      "name": "Mateusz Zieliński",
       "group": "main",
-      "role": "RIFLER",
-      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCad39KybGCexJU7lsSZGDTnMEUeI_MkWdt5IS_TqUL--G0xV4zsLnY5br8pQJ8k0TM8Z_WU-lpux4RF2KS0vIM1VwrQUPjmX3hLJhF61GfC716y2pqPkNFRM8IYswAewAbw1R7fJVNkpOqV2M1qFPAsQ56EOiHW34c0U0KKQ0IB7UU-7TcIKI3on3YhMubdQ5_3Ar92oCzAWODp-yVxBciAhKvDz7clAbPQ0BWG1COB6vM8paEURdK",
-      "rating": "1.15",
-      "adr": "79.5",
-      "hs": "58%",
-      "maps": "Ancient, Dust2",
-      "gear": "VAXEE XE Wireless · 400 DPI · Sens 1.90",
-      "id": "7bcef3d4-a542-4912-82ea-72e2028350f1",
-      "position": 3
+      "role": "ENTRY",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrAcKKXBVvKY7-z8EXRgNAOn8OmC8OW2E61kb6XnC1CYJFY4eBKPm4rmyZw3kayJfscAxxpvI4DjJJU1j09qqqY4UBUHEJRz_kzDszDeBbuEdYpwDUBITYL82ereud6mvz7IFhA6EhfX_tZ_XozpqlMNFE6z2G7Mj9favweDMxRqYVAEnejIlt05PUuv3SB6Wz7L-UheGHbGVNc4bHzMBKDwW0kna8jtz19MjlVVqdKWrv0Jki3beg",
+      "rating": "1.17",
+      "adr": "84.1",
+      "hs": "61%",
+      "maps": "Inferno, Anubis",
+      "gear": "Razer Viper V3 Pro · 400 DPI · Sens 2.10",
+      "id": "6c0ff2ed-e0a0-4d80-93d0-2bd826b2356e",
+      "position": 2
     },
     {
       "nick": "neko",
