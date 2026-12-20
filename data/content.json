@@ -1,20 +1,6 @@
 {
   "players": [
     {
-      "nick": "vortex",
-      "name": "Michał Kowalski",
-      "group": "main",
-      "role": "AWP",
-      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCzsoC0CH7dBuCQam1DHF0Stzgm_O87kmL4ssV2x4xvbh4FUwIzk6pdISj3KRhat0WLTSOFPPP993HO6LRa2PdFNgVfTnTp9VW86pJ-EjsUSPAsDCcpvckjshjUBXdg014hZPYM8BN5YzxxYJYqIL9QfpNYndSn9NcvBh1pDGj3v93IhqhXNdzJbWmKOr9nuOx92M_uANWLb31NpPAE429Vm4GtvghfcpxsOWrNIR_vxOjFw50PWloqRQ",
-      "rating": "1.24",
-      "adr": "86.8",
-      "hs": "39%",
-      "maps": "Mirage, Ancient",
-      "gear": "ZOWIE EC2-CW · 800 DPI · Sens 1.05 · Zoom 1.0",
-      "id": "a136f0ea-210d-4e64-bd32-5f1ad8b307f9",
-      "position": 1
-    },
-    {
       "nick": "m4t1",
       "name": "Mateusz Zieliński",
       "group": "main",
