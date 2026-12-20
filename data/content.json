@@ -1,18 +1,18 @@
 {
   "players": [
     {
-      "nick": "k0bra",
-      "name": "Dawid Kaczmarek",
+      "nick": "f1ash",
+      "name": "Szymon Mazur",
       "group": "academy",
-      "role": "ENTRY",
-      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCyH2fd_awWX9Jie2bRQ6yjwJa7AFSYRdgsa_rF_t4A6_juj1kFu3YiBgEyI2kSL-PfkEKlKUpnQ525THErK8c_r-KJgt2SbhNyNL1zVEpCMkUTOE6idCnvv2ZTAibfdJJht9Ln1Kx-FJ9RqfJb-umYLsBs4uqb1bM1yFoALNRdAeKoNmkRd-4d1kA-YvBHewyWp4gLpIoohPB7AtL5ZsIevK5C6Taq6zNFagu0pPhCoy9ZVFLEmDM",
-      "rating": "1.15",
-      "adr": "82.6",
-      "hs": "60%",
-      "maps": "Inferno, Anubis",
-      "gear": "Razer DeathAdder V3 Pro · 400 DPI · Sens 2.05",
-      "id": "dd2679bd-df0d-41e4-a7c1-fa67c1aec44a",
-      "position": 7
+      "role": "AWP",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrDAboM6Gxs6OzMRFCKVJ7v3v5EAR6W7nVfMRncDevnHxyI4jiEqkKUl3UylrV49pXmzs1n7OFIwVydsyeNCoH0RAMc_cPAyE_UoXHnipVPz56lm-b84ixPG3Suz7wITPAYhUT_u3n0iwfowaC-Ma-DkEJXMU2QMIbJJpq1psWuGHorGWN5JDU6d3U5v5Xqw13b11eZDesLIuoLPq38v0GMA7P6fafB7c12rs_5116ppF4pgKUZHePI",
+      "rating": "1.21",
+      "adr": "85.2",
+      "hs": "41%",
+      "maps": "Dust2, Mirage",
+      "gear": "ZOWIE EC2-CW · 800 DPI · Sens 1.00 · Zoom 1.0",
+      "id": "c5509c47-be54-4a0f-aa51-8c253f8e4de1",
+      "position": 6
     },
     {
       "nick": "ryu",
