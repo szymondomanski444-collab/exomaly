@@ -1,1 +1,426 @@
-null
+{
+  "players": [
+    {
+      "nick": "kR1z",
+      "name": "Krzysztof Nowak",
+      "group": "main",
+      "role": "IGL",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrDdi3MYqLHnsnP9uw4cedsTwJ6-ILWAgpxlx5yWnBmb0QtkMu2Ncy9O6KH3MZocRU53s16Mh8YNPs5_JJPA4pGra8sFHe7NAkmiMJyFgOdKtuOjhJmI5oyOojJYILM9FCoU2DcI2fdrsbBqycOmukvj2pyvS8ntCRzm4gvy9KE8o5_IEHCCV159RnaxQQm0dbvyl8Idx5AgQ00lsoggL8ZsFOUIW8d0SqKrlL4qRWHtpqQfnJF8SQ",
+      "rating": "1.09",
+      "adr": "74.2",
+      "hs": "54%",
+      "maps": "Mirage, Nuke",
+      "gear": "Logitech G Pro X Superlight 2 · 400 DPI · Sens 1.85",
+      "id": "57e18333-4f65-4249-a6e4-d77c4f312558",
+      "position": 0
+    },
+    {
+      "nick": "vortex",
+      "name": "Michał Kowalski",
+      "group": "main",
+      "role": "AWP",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCzsoC0CH7dBuCQam1DHF0Stzgm_O87kmL4ssV2x4xvbh4FUwIzk6pdISj3KRhat0WLTSOFPPP993HO6LRa2PdFNgVfTnTp9VW86pJ-EjsUSPAsDCcpvckjshjUBXdg014hZPYM8BN5YzxxYJYqIL9QfpNYndSn9NcvBh1pDGj3v93IhqhXNdzJbWmKOr9nuOx92M_uANWLb31NpPAE429Vm4GtvghfcpxsOWrNIR_vxOjFw50PWloqRQ",
+      "rating": "1.24",
+      "adr": "86.8",
+      "hs": "39%",
+      "maps": "Mirage, Ancient",
+      "gear": "ZOWIE EC2-CW · 800 DPI · Sens 1.05 · Zoom 1.0",
+      "id": "a136f0ea-210d-4e64-bd32-5f1ad8b307f9",
+      "position": 1
+    },
+    {
+      "nick": "m4t1",
+      "name": "Mateusz Zieliński",
+      "group": "main",
+      "role": "ENTRY",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrAcKKXBVvKY7-z8EXRgNAOn8OmC8OW2E61kb6XnC1CYJFY4eBKPm4rmyZw3kayJfscAxxpvI4DjJJU1j09qqqY4UBUHEJRz_kzDszDeBbuEdYpwDUBITYL82ereud6mvz7IFhA6EhfX_tZ_XozpqlMNFE6z2G7Mj9favweDMxRqYVAEnejIlt05PUuv3SB6Wz7L-UheGHbGVNc4bHzMBKDwW0kna8jtz19MjlVVqdKWrv0Jki3beg",
+      "rating": "1.17",
+      "adr": "84.1",
+      "hs": "61%",
+      "maps": "Inferno, Anubis",
+      "gear": "Razer Viper V3 Pro · 400 DPI · Sens 2.10",
+      "id": "6c0ff2ed-e0a0-4d80-93d0-2bd826b2356e",
+      "position": 2
+    },
+    {
+      "nick": "sNiper",
+      "name": "Jakub Wiśniewski",
+      "group": "main",
+      "role": "RIFLER",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCad39KybGCexJU7lsSZGDTnMEUeI_MkWdt5IS_TqUL--G0xV4zsLnY5br8pQJ8k0TM8Z_WU-lpux4RF2KS0vIM1VwrQUPjmX3hLJhF61GfC716y2pqPkNFRM8IYswAewAbw1R7fJVNkpOqV2M1qFPAsQ56EOiHW34c0U0KKQ0IB7UU-7TcIKI3on3YhMubdQ5_3Ar92oCzAWODp-yVxBciAhKvDz7clAbPQ0BWG1COB6vM8paEURdK",
+      "rating": "1.15",
+      "adr": "79.5",
+      "hs": "58%",
+      "maps": "Ancient, Dust2",
+      "gear": "VAXEE XE Wireless · 400 DPI · Sens 1.90",
+      "id": "7bcef3d4-a542-4912-82ea-72e2028350f1",
+      "position": 3
+    },
+    {
+      "nick": "neko",
+      "name": "Oskar Kamiński",
+      "group": "main",
+      "role": "LURKER",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCe4ly6WZamARSlPsd3VNzWGuq2ucAAGjMGzidaFl7xz1ngn1B06pgUqfcgciMAjRWT5AtFTO4gWzQZu8hO1h2Q1E9Kmh1br0A9GMNLGxu3vsqsHurKd0PvAhyYD26IxiJbhc9bOW95ylJKVK8VSPscxdkjmUi0fTSnxCH2NYIInI6VLjHYdRXw1q9kNGzS3xiO1IyoLozeFoP3e1IqdADdkqnDZqpTzQjhDZadHYC0OAqPRL5ZhA",
+      "rating": "1.12",
+      "adr": "76.9",
+      "hs": "56%",
+      "maps": "Nuke, Inferno",
+      "gear": "Logitech G Pro X Superlight 2 · 800 DPI · Sens 0.95",
+      "id": "38d81468-fa11-459f-acf9-e04ea780f45a",
+      "position": 4
+    },
+    {
+      "nick": "z3ro",
+      "name": "Bartosz Lis",
+      "group": "academy",
+      "role": "IGL",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCTYbqGcnPs-4eYe_9zenWdExgkROBG026EOx5hghxPRg5eb9_QCcUSrSwkTv5-jvCNQIoJkmEI1RfnkRvmycNEuoobAv1Ob6MgjkIOO7maHlh33kEij3yvr3DR2FYG2yUloKVr1HZmJJ-ZI15T9YdluyxaZdyXggepmL1lKWWc_lFfk68UUhYhNdLKa7LxL7nXqm4zbrJ8aaVtFHaEk05O7GevDEZqJ_4b2ePHTaUJTM9qlJ3W",
+      "rating": "1.08",
+      "adr": "73.4",
+      "hs": "52%",
+      "maps": "Mirage, Ancient",
+      "gear": "Logitech G Pro X Superlight · 400 DPI · Sens 1.80",
+      "id": "df589d55-3839-47aa-abff-26c853e09f56",
+      "position": 5
+    },
+    {
+      "nick": "f1ash",
+      "name": "Szymon Mazur",
+      "group": "academy",
+      "role": "AWP",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrDAboM6Gxs6OzMRFCKVJ7v3v5EAR6W7nVfMRncDevnHxyI4jiEqkKUl3UylrV49pXmzs1n7OFIwVydsyeNCoH0RAMc_cPAyE_UoXHnipVPz56lm-b84ixPG3Suz7wITPAYhUT_u3n0iwfowaC-Ma-DkEJXMU2QMIbJJpq1psWuGHorGWN5JDU6d3U5v5Xqw13b11eZDesLIuoLPq38v0GMA7P6fafB7c12rs_5116ppF4pgKUZHePI",
+      "rating": "1.21",
+      "adr": "85.2",
+      "hs": "41%",
+      "maps": "Dust2, Mirage",
+      "gear": "ZOWIE EC2-CW · 800 DPI · Sens 1.00 · Zoom 1.0",
+      "id": "c5509c47-be54-4a0f-aa51-8c253f8e4de1",
+      "position": 6
+    },
+    {
+      "nick": "k0bra",
+      "name": "Dawid Kaczmarek",
+      "group": "academy",
+      "role": "ENTRY",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCyH2fd_awWX9Jie2bRQ6yjwJa7AFSYRdgsa_rF_t4A6_juj1kFu3YiBgEyI2kSL-PfkEKlKUpnQ525THErK8c_r-KJgt2SbhNyNL1zVEpCMkUTOE6idCnvv2ZTAibfdJJht9Ln1Kx-FJ9RqfJb-umYLsBs4uqb1bM1yFoALNRdAeKoNmkRd-4d1kA-YvBHewyWp4gLpIoohPB7AtL5ZsIevK5C6Taq6zNFagu0pPhCoy9ZVFLEmDM",
+      "rating": "1.15",
+      "adr": "82.6",
+      "hs": "60%",
+      "maps": "Inferno, Anubis",
+      "gear": "Razer DeathAdder V3 Pro · 400 DPI · Sens 2.05",
+      "id": "dd2679bd-df0d-41e4-a7c1-fa67c1aec44a",
+      "position": 7
+    },
+    {
+      "nick": "ryu",
+      "name": "Igor Pawlak",
+      "group": "academy",
+      "role": "RIFLER",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrA8_K7OKr-g-eujy78jkjbODnfGRPeH5GbZrYV6h0WmZkW2XxJ5kEeZ3MKlJyC5tbERGNxJnlKAiBTLMAELp4K0ZLkMWDgIymwbF1qip6vE9tfKgB9izHbkL-fXUrSSbR_R8stufgYIihFugCxR1q3T1yWnk3Y1_VVCCxKDm6oWtYKP0ILNad-WMVU_L8o1-lBJ1rMdw8bIIIJJLryvfZuLDcLYel0ZdljO6K2fC5vQYxF6nY5D",
+      "rating": "1.12",
+      "adr": "77.8",
+      "hs": "57%",
+      "maps": "Nuke, Ancient",
+      "gear": "VAXEE NP-01S · 400 DPI · Sens 1.95",
+      "id": "ffa64aca-e4aa-4e57-babc-621e70fe28d4",
+      "position": 8
+    },
+    {
+      "nick": "m1lo",
+      "name": "Filip Grabowski",
+      "group": "academy",
+      "role": "LURKER",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrDcF6SsU6dWZgPt00xsUsy_-R3LR_V5Ln2DhjSfin9WNb519_uOADG5xh9fBwHZ80iolycf3Hg-YQPpetPO93zl8LolZrZ4ahqsl8sWx_W2Q0bVOezRMbMMGFL52Et2DkWzZexq8pGi8Ns_AwTMbRRklslpHGtLSRUSdhOx_OinsqoCKorwr8dMTxJym0RZlQ89x8_SgJ9ZP93TarFNYckyD5Crsh0KBlPoGtL5xOvCPuZBTSA-Sw",
+      "rating": "1.10",
+      "adr": "75.1",
+      "hs": "55%",
+      "maps": "Mirage, Nuke",
+      "gear": "Endgame Gear OP1we · 800 DPI · Sens 0.92",
+      "id": "2b4f46b6-6f40-4be0-a3f6-b640cb317047",
+      "position": 9
+    }
+  ],
+  "matches": [
+    {
+      "league": "starter",
+      "title": "Exomaly vs 9INE",
+      "description": "StarterLeague · Faza Grupowa",
+      "datetime": "DZIŚ · 19:30 CET",
+      "format": "BO3",
+      "status": "upcoming",
+      "result": "",
+      "score": "",
+      "footnote": "TWITCH.TV/STARTERLEAGUE",
+      "streamUrl": "https://twitch.tv/starterleague",
+      "id": "e6c47db3-3e95-47f3-83b5-b1e9c97dfae1",
+      "position": 0
+    },
+    {
+      "league": "arrmy",
+      "title": "Exomaly vs Sangal",
+      "description": "ArrMy · Ćwierćfinał Play-Off",
+      "datetime": "17.12.2026 · 18:00 CET",
+      "format": "BO3",
+      "status": "upcoming",
+      "result": "",
+      "score": "",
+      "footnote": "MAP POOL: MIRAGE / ANCIENT",
+      "streamUrl": "",
+      "id": "e6c10a2e-c883-47e7-b06f-ef9d75e2ac0a",
+      "position": 1
+    },
+    {
+      "league": "turnieje",
+      "title": "Exomaly vs Monte",
+      "description": "Turnieje · BLAST RMR Open Qualifier",
+      "datetime": "20.12.2026 · 20:30 CET",
+      "format": "BO1",
+      "status": "upcoming",
+      "result": "",
+      "score": "",
+      "footnote": "HLTV MATCHPAGE",
+      "streamUrl": "",
+      "id": "2c2bf76f-3f59-431a-8c9b-fe311418d0e8",
+      "position": 2
+    },
+    {
+      "league": "starter",
+      "title": "Exomaly vs Permitta",
+      "description": "StarterLeague · Mirage 13:7, Nuke 13:9",
+      "datetime": "11.12.2026",
+      "format": "BO3",
+      "status": "finished",
+      "result": "WIN",
+      "score": "2 : 0",
+      "footnote": "MVP: VORTEX (1.42)",
+      "streamUrl": "",
+      "id": "782785d1-02dc-4bf4-aa17-c238122bb1d2",
+      "position": 3
+    },
+    {
+      "league": "arrmy",
+      "title": "Exomaly vs B8",
+      "description": "ArrMy · Ancient 13:10, Inferno 13:11",
+      "datetime": "08.12.2026",
+      "format": "BO3",
+      "status": "finished",
+      "result": "WIN",
+      "score": "2 : 1",
+      "footnote": "MVP: M4T1 (1.31)",
+      "streamUrl": "",
+      "id": "07a1cfe9-a41f-4bae-8a68-12cb340d12fc",
+      "position": 4
+    },
+    {
+      "league": "turnieje",
+      "title": "Exomaly vs SAW",
+      "description": "Turnieje · Elisa Invitational · Anubis 11:13, Dust2 9:13",
+      "datetime": "04.12.2026",
+      "format": "BO1",
+      "status": "finished",
+      "result": "LOSS",
+      "score": "1 : 2",
+      "footnote": "MVP: SNIPER (1.19)",
+      "streamUrl": "",
+      "id": "b9714e72-b18f-4af2-b85a-240d3d66c5ef",
+      "position": 5
+    }
+  ],
+  "news": [
+    {
+      "category": "TURNIEJ",
+      "date": "12.12.2026",
+      "title": "Awans do fazy pucharowej ESL Challenger",
+      "body": "Po pewnym zwycięstwie 2:0 nad Permittą drużyna zapewniła sobie miejsce w ćwierćfinale.",
+      "tag": "DYWIZJA CS2",
+      "id": "ee2c8aaa-7190-4666-8d0c-f52dee14aa55",
+      "position": 0
+    },
+    {
+      "category": "AKADEMIA",
+      "date": "05.12.2026",
+      "title": "Nabór do Exomaly Academy na sezon 2027",
+      "body": "Otwieramy testy dla młodych zawodników z rankingiem powyżej 2800 ELO na platformie FACEIT.",
+      "tag": "REKRUTACJA",
+      "id": "a1e2c966-d947-4a51-836d-048e65e85f64",
+      "position": 1
+    },
+    {
+      "category": "BOOTCAMP",
+      "date": "28.11.2026",
+      "title": "Zimowe zgrupowanie w Warszawie",
+      "body": "Pięcioosobowy skład przygotowuje nową pulę taktyk na mapy Mirage, Nuke i Ancient.",
+      "tag": "TRENING",
+      "id": "db9616ca-4780-4664-9fec-aa0c26744248",
+      "position": 2
+    }
+  ],
+  "partners": [
+    {
+      "name": "KRONOS GEAR",
+      "tag": "PERYFERIA PRO",
+      "id": "bd360b1d-54f2-4330-b853-25b19858c4ca",
+      "position": 0
+    },
+    {
+      "name": "NEXUS FIBER",
+      "tag": "ŁĄCZE GAMINGOWE",
+      "id": "78c897b7-627d-4195-8fc1-d94c82d70cdc",
+      "position": 1
+    },
+    {
+      "name": "VOLT LABS",
+      "tag": "SUPLEMENTACJA",
+      "id": "df781c69-2187-40d3-8c50-7c84485b8a29",
+      "position": 2
+    },
+    {
+      "name": "CORE GAMING",
+      "tag": "ODZIEŻ MECZOWA",
+      "id": "626bb562-1f9f-489c-8811-7fccbd2eeba4",
+      "position": 3
+    }
+  ],
+  "board": [
+    {
+      "name": "Jakub Kowalczyk",
+      "role": "CEO",
+      "badge": "CEO",
+      "description": "Kierunek strategiczny, rozwój marki oraz relacje biznesowe organizacji.",
+      "footer": "ZAŁOŻYCIEL · WARSZAWA",
+      "id": "dcbbe87c-1c12-436a-9889-28c709cdbbba",
+      "position": 0
+    },
+    {
+      "name": "Tomasz Zielonka",
+      "role": "SPORTS",
+      "badge": "SPORTS",
+      "description": "Zarządzanie dywizją CS2, planowanie turniejowe oraz program Akademii.",
+      "footer": "DYREKTOR SPORTOWY",
+      "id": "2026edcb-3464-459e-add6-3090cd78c9b5",
+      "position": 1
+    },
+    {
+      "name": "Patrycja Nowakowska",
+      "role": "BIZDEV",
+      "badge": "BIZDEV",
+      "description": "Współpraca ze sponsorami, akcje mediowe i obsługa partnerów.",
+      "footer": "HEAD OF PARTNERSHIPS",
+      "id": "f36095e0-b9c2-4b51-af0f-40b6f9a9f859",
+      "position": 2
+    }
+  ],
+  "streamers": [
+    {
+      "name": "Kuba „xKuba”",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrCZRzISLAa8pdVosRnHVsNVvsPKEeTm7r9qm0v93w37JnVIYU24KEjXfMBYbWa3wEkjPgK6c7bm5zXrobH3NMlYyVg-8yMkxW2mMOjrutderFd7AmM4kWW1YIqfertl2fND58gyd-9H0Vg8MeiDgIn0Mm0wSQvJOJCtNkQWC35VzXx_ozg-T5iAkyqKHd6mZzRwn_ahs9wUZcZXPJSD9XlAHJciI_nheOy5DiMKcTygvowOB0tnOYR3",
+      "badge": "TWITCH · LIVE",
+      "meta": "3200+ ELO",
+      "description": "Codzienne streamy z FACEIT oraz taktyczne analizy dem z turniejów CS2.",
+      "linkLabel": "TWITCH.TV/XKUBA_CS",
+      "link": "https://twitch.tv/xkuba_cs",
+      "id": "fe20332a-5542-4e14-9edf-0e9aaa6a3df5",
+      "position": 0
+    },
+    {
+      "name": "Maja „majuu”",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrAP16zQMsNY8Wy2kJonWaSU4HdiFAEAWum8yyBnTkP8Cf3V_qxq0oA43o5lWN_XZdipg8g-X92gG3dDTEOcK1mRvh5gh5CuF1zOMIjm-7jLCOFMQ1qiK80iS0cArdCGcguM6ZWZSuyuIf2JapTLOBVtoGLmfb-_dmuIhTXb6tu64G16uuGw6AOKrq74uBT-aSAgAETK0h9_54bC7orEpTzdsGH6M19015oFh59NOZQB2YHTw7CLAas",
+      "badge": "TWITCH & YT",
+      "meta": "WATCHPARTY",
+      "description": "Oficjalne watchparty podczas meczów Exomaly, wywiady i kulisy bootcampów.",
+      "linkLabel": "TWITCH.TV/MAJUU",
+      "link": "https://twitch.tv/majuu",
+      "id": "521dfed2-e1e9-4a7c-9119-0b70a99ca36c",
+      "position": 1
+    },
+    {
+      "name": "Dawid „dawi”",
+      "image": "https://lh3.googleusercontent.com/aida/ALJJyrDXCoifv3iuUyZ2mAEM5hQkYBISiaVmTJK6k3xpZwoMGjXiuuFrmisPF2fvNPyE9DZZ9cw5Dk_YGzPoiUR9IYPnNuG8Sj8YqquqaANGGXJB8x5fJQS02yrczxhD-66EhvDamwSx8rIlmriGXZFCyvN3qymjLi3hYMYQ24yGGIpqEAWEOYqceU3KBjn7l9uvxjcDoX2yqGtww6SxWuPJsKFbR-gT9By9R0Nqqq2HuNK7mw6rg1txSw",
+      "badge": "KICK & TIKTOK",
+      "meta": "PORADNIKI",
+      "description": "Poradniki granatów, skróty z turniejów oraz wspólne granie z widzami.",
+      "linkLabel": "KICK.COM/DAWI_CS2",
+      "link": "https://kick.com/dawi_cs2",
+      "id": "05edb169-f291-4dc9-aa64-8f0f5ccec229",
+      "position": 2
+    }
+  ],
+  "socials": [
+    {
+      "label": "X / Twitter",
+      "url": "https://x.com",
+      "id": "86b9782f-b75a-4d9a-81d9-b11043292de2",
+      "position": 0
+    },
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com",
+      "id": "027a8956-0f67-406e-92e6-3c4520a63017",
+      "position": 1
+    },
+    {
+      "label": "TikTok",
+      "url": "https://tiktok.com",
+      "id": "64a42b8f-b0d1-48fa-8b3f-2b7ce7ee4f11",
+      "position": 2
+    },
+    {
+      "label": "YouTube",
+      "url": "https://youtube.com",
+      "id": "4f3d1185-2de3-46f2-9f90-d85b974e5c80",
+      "position": 3
+    },
+    {
+      "label": "Discord",
+      "url": "https://discord.com",
+      "id": "90df7cd5-c6df-4411-b880-81e00290de94",
+      "position": 4
+    }
+  ],
+  "privacy": [
+    {
+      "label": "01 · ADMINISTRATOR",
+      "title": "Exomaly Esports Sp. z o.o.",
+      "body": "Siedziba w Warszawie. Kontakt w sprawach ochrony danych osobowych: kontakt@exomaly.gg.",
+      "id": "723e939a-25ab-4c64-9e6d-219d742cba9b",
+      "position": 0
+    },
+    {
+      "label": "02 · ZAKRES DANYCH",
+      "title": "Kontakt i zgłoszenia",
+      "body": "Przetwarzamy wyłącznie dane przekazane dobrowolnie w korespondencji e-mail oraz zgłoszeniach do Akademii.",
+      "id": "dc645f4a-7a2d-4189-b9b2-783693b85da8",
+      "position": 1
+    },
+    {
+      "label": "03 · PRAWA UŻYTKOWNIKA",
+      "title": "Dostęp i usunięcie",
+      "body": "Masz prawo do wglądu, sprostowania oraz żądania usunięcia swoich danych w dowolnym momencie.",
+      "id": "76852b44-000d-42b7-89ca-20ceeae3595d",
+      "position": 2
+    }
+  ],
+  "settings": [
+    {
+      "heroDescription": "Polska organizacja Counter-Strike 2. Precyzja na serwerze, pięciu zawodników głównego składu oraz akademia budująca kolejną generację talentów.",
+      "liveUrl": "https://twitch.tv/starterleague",
+      "contactEmail": "kontakt@exomaly.gg",
+      "rosterMainMeta": "SEZON 2026 · RANKING HLTV #28",
+      "rosterAcademyMeta": "SEZON 2026 · LIGA ESEA MAIN",
+      "aboutLabel": "O NAS · WARSZAWA",
+      "aboutTitle": "Organizacja zbudowana pod wynik.",
+      "aboutBody": "Exomaly powstało w Warszawie w 2024 roku z myślą o stabilnym rozwoju polskich graczy Counter-Strike 2. Zapewniamy pełne zaplecze analityczne, regularne bootcampy i ścieżkę awansu z akademii do pierwszego składu.",
+      "stat1Value": "68%",
+      "stat1Label": "Winrate w ostatnich 3 miesiącach",
+      "stat2Value": "#28",
+      "stat2Label": "Pozycja w rankingu HLTV EU",
+      "stat3Value": "4",
+      "stat3Label": "Finały LAN w sezonie 2026",
+      "copyright": "© 2027 Exomaly",
+      "featuredMatchId": "",
+      "id": "site",
+      "position": 0
+    }
+  ]
+}
