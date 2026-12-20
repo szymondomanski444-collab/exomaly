@@ -1,20 +1,6 @@
 {
   "players": [
     {
-      "nick": "f1ash",
-      "name": "Szymon Mazur",
-      "group": "academy",
-      "role": "AWP",
-      "image": "https://lh3.googleusercontent.com/aida/ALJJyrDAboM6Gxs6OzMRFCKVJ7v3v5EAR6W7nVfMRncDevnHxyI4jiEqkKUl3UylrV49pXmzs1n7OFIwVydsyeNCoH0RAMc_cPAyE_UoXHnipVPz56lm-b84ixPG3Suz7wITPAYhUT_u3n0iwfowaC-Ma-DkEJXMU2QMIbJJpq1psWuGHorGWN5JDU6d3U5v5Xqw13b11eZDesLIuoLPq38v0GMA7P6fafB7c12rs_5116ppF4pgKUZHePI",
-      "rating": "1.21",
-      "adr": "85.2",
-      "hs": "41%",
-      "maps": "Dust2, Mirage",
-      "gear": "ZOWIE EC2-CW · 800 DPI · Sens 1.00 · Zoom 1.0",
-      "id": "c5509c47-be54-4a0f-aa51-8c253f8e4de1",
-      "position": 6
-    },
-    {
       "nick": "k0bra",
       "name": "Dawid Kaczmarek",
       "group": "academy",
