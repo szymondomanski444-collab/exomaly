@@ -1,20 +1,6 @@
 {
   "players": [
     {
-      "nick": "kR1z",
-      "name": "Krzysztof Nowak",
-      "group": "main",
-      "role": "IGL",
-      "image": "https://lh3.googleusercontent.com/aida/ALJJyrDdi3MYqLHnsnP9uw4cedsTwJ6-ILWAgpxlx5yWnBmb0QtkMu2Ncy9O6KH3MZocRU53s16Mh8YNPs5_JJPA4pGra8sFHe7NAkmiMJyFgOdKtuOjhJmI5oyOojJYILM9FCoU2DcI2fdrsbBqycOmukvj2pyvS8ntCRzm4gvy9KE8o5_IEHCCV159RnaxQQm0dbvyl8Idx5AgQ00lsoggL8ZsFOUIW8d0SqKrlL4qRWHtpqQfnJF8SQ",
-      "rating": "1.09",
-      "adr": "74.2",
-      "hs": "54%",
-      "maps": "Mirage, Nuke",
-      "gear": "Logitech G Pro X Superlight 2 · 400 DPI · Sens 1.85",
-      "id": "57e18333-4f65-4249-a6e4-d77c4f312558",
-      "position": 0
-    },
-    {
       "nick": "vortex",
       "name": "Michał Kowalski",
       "group": "main",
