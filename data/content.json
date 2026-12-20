@@ -1,20 +1,5 @@
 {
-  "players": [
-    {
-      "nick": "ryu",
-      "name": "Igor Pawlak",
-      "group": "academy",
-      "role": "RIFLER",
-      "image": "https://lh3.googleusercontent.com/aida/ALJJyrA8_K7OKr-g-eujy78jkjbODnfGRPeH5GbZrYV6h0WmZkW2XxJ5kEeZ3MKlJyC5tbERGNxJnlKAiBTLMAELp4K0ZLkMWDgIymwbF1qip6vE9tfKgB9izHbkL-fXUrSSbR_R8stufgYIihFugCxR1q3T1yWnk3Y1_VVCCxKDm6oWtYKP0ILNad-WMVU_L8o1-lBJ1rMdw8bIIIJJLryvfZuLDcLYel0ZdljO6K2fC5vQYxF6nY5D",
-      "rating": "1.12",
-      "adr": "77.8",
-      "hs": "57%",
-      "maps": "Nuke, Ancient",
-      "gear": "VAXEE NP-01S · 400 DPI · Sens 1.95",
-      "id": "ffa64aca-e4aa-4e57-babc-621e70fe28d4",
-      "position": 8
-    }
-  ],
+  "players": [],
   "matches": [
     {
       "league": "starter",
